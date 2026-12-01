@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="国行 OnePlus Pad 2 Pro（OPD2413）从原厂 ColorOS C.35 安装 Googlebook OS native-test-3 的中文分层教程，含备份、安装、验收与回退。"><meta name="color-scheme" content="light dark"><title>Googlebook OS 单系统安装 · 国行一加平板 2 Pro</title>
+<style>:root{color-scheme:light;--paper:#faf9f5;--panel:#f1f0e9;--card:#fffefa;--ink:#242d2a;--muted:#59645d;--line:#cecec1;--faint:#e5e3d7;--accent:#165a48;--accent2:#dbe8db;--warn:#864629;--warnbg:#f7eddd;--codebg:#202c29;--codefg:#ebf1df;--halo:#28795f;--hl1:rgba(241,195,48,.6);--hl2:rgba(241,195,48,.38);--hl3:rgba(241,195,48,.24);--hlx:rgba(241,195,48,.25);--shadow:0 10px 35px #14221926;--ui:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;--serif:"Baskervville","Baskerville","Songti SC","STSong","Noto Serif CJK SC",serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;--toolbar:30px;--scale:16px}
+:root[data-theme=dark]{color-scheme:dark;--paper:#1b2220;--panel:#232c28;--card:#2a332e;--ink:#e4e6d9;--muted:#b0baaf;--line:#536055;--faint:#38453c;--accent:#a6d7ae;--accent2:#374c3e;--warn:#f1be94;--warnbg:#352d25;--codebg:#101a17;--codefg:#e2eed8;--halo:#acd6b8;--hl1:rgba(228,180,47,.34);--hl2:rgba(228,180,47,.25);--hl3:rgba(228,180,47,.16);--hlx:rgba(228,180,47,.12);--shadow:0 10px 35px #0008}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#1b2220;--panel:#232c28;--card:#2a332e;--ink:#e4e6d9;--muted:#b0baaf;--line:#536055;--faint:#38453c;--accent:#a6d7ae;--accent2:#374c3e;--warn:#f1be94;--warnbg:#352d25;--codebg:#101a17;--codefg:#e2eed8;--halo:#acd6b8;--hl1:rgba(228,180,47,.34);--hl2:rgba(228,180,47,.25);--hl3:rgba(228,180,47,.16);--hlx:rgba(228,180,47,.12);--shadow:0 10px 35px #0008}}
+:root[data-size=small]{--scale:14px}:root[data-size=large]{--scale:19px}*{box-sizing:border-box}html{scroll-padding-top:calc(var(--toolbar) + 16px);-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:var(--scale)/1.85 var(--ui)}a{color:var(--accent);text-underline-offset:.2em;overflow-wrap:anywhere}a:hover{text-decoration-thickness:2px}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,.hl:focus-visible{outline:2px solid var(--halo);outline-offset:2px}button{border:0;background:none}button[hidden],[hidden]{display:none!important}.skip{position:fixed;left:5px;top:-100px;z-index:10;background:var(--card);padding:.3em 1em}.skip:focus{top:3px}
+.top{position:fixed;inset:0 0 auto;z-index:6;height:var(--toolbar);background:var(--panel);border-bottom:1px solid var(--line);font:12px/1.2 var(--ui)}.topin{max-width:1340px;height:100%;padding:0 22px;margin:auto;display:flex;gap:9px;align-items:center}.iconbtn,.modes button,.morebtn{height:24px;white-space:nowrap;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;gap:5px}.iconbtn{padding:0 6px;font-weight:600}.hamb{width:14px;height:10px;border-block:1.5px solid currentColor;position:relative;display:inline-block}.hamb:after{content:"";position:absolute;top:3px;left:0;right:0;border-top:1.5px solid currentColor}.modes{display:flex;gap:2px;border-left:1px solid var(--line);padding-left:8px}.modes button{padding:0 10px}.modes button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:650}.hint{color:var(--muted)}.morebtn{margin-left:auto;padding:0 6px}.settings{position:fixed;z-index:8;top:calc(var(--toolbar) + 5px);right:max(12px,calc((100vw - 1300px)/2));padding:14px;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:5px;box-shadow:var(--shadow);font:13px/1.5 var(--ui)}.settings label{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:7px 0}.settings select{background:var(--paper);border:1px solid var(--line);padding:3px;border-radius:3px}
+.frame{display:grid;grid-template-columns:215px minmax(0,760px);align-items:start;justify-content:center;column-gap:clamp(28px,5.2vw,80px);padding:var(--toolbar) 28px 0;max-width:1340px;margin:auto}.toc{position:sticky;top:var(--toolbar);height:calc(100dvh - var(--toolbar));overflow:auto;border-right:1px solid var(--faint);padding:44px 18px 24px 0;scrollbar-width:thin}.toc-head{display:flex;align-items:center;gap:10px;font:600 15px var(--ui);padding:0 9px 14px;border-bottom:1px solid var(--line);margin-bottom:20px}.book{width:21px;height:16px;border:1.4px solid var(--accent);border-radius:2px;position:relative}.book:before{content:"";position:absolute;left:7px;top:0;bottom:0;border-left:1.4px solid var(--accent)}.toc-group{font:600 11px var(--ui);color:var(--muted);margin:17px 0 5px 10px;letter-spacing:.13em}.toc a{display:flex;align-items:baseline;gap:7px;border-left:2px solid transparent;text-decoration:none;color:var(--muted);line-height:1.5;font-size:13px;padding:5px 7px 5px 9px}.toc a:hover{background:var(--panel)}.toc a.active{border-left-color:var(--accent);background:var(--accent2);color:var(--accent);font-weight:650}.toc-num{font:11px var(--mono);opacity:.8}.toc-open-desk .frame{grid-template-columns:minmax(0,760px)}.toc-open-desk .toc{display:none}.veil{display:none}
+main{min-width:0;width:100%;padding-bottom:60px}.hero{padding:46px 0 27px;border-bottom:2px solid var(--ink)}.model{font:600 12px/1.5 var(--mono);letter-spacing:.12em;color:var(--accent);margin:0 0 11px}.hero h1{font:500 clamp(48px,6.6vw,85px)/1 var(--serif);letter-spacing:-.055em;margin:0}.hero h1 span{display:block;font:600 clamp(19px,2.4vw,30px)/1.55 var(--serif);letter-spacing:.025em;margin-top:7px}.facts{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);margin:23px 0 12px;padding:9px 0;gap:3px 13px}.facts div{font:14px/1.55 var(--ui)}.facts b{font-size:11px;color:var(--muted);margin-right:7px;letter-spacing:.03em}.alert{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;background:var(--warnbg);border-left:3px solid var(--warn);color:var(--warn);font:13px/1.65 var(--ui)}.alert svg{flex:none;width:15px;height:15px;margin-top:2px}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:17px;font:13px/1.4 var(--ui)}.actions a{text-decoration:none}.actions a:hover{text-decoration:underline}.primary{color:var(--paper)!important;background:var(--ink);border-radius:4px;padding:8px 12px;font-weight:600}.actions button,.copy-min{font-weight:600;color:var(--accent);padding:4px 0}.status{font:12px/1.5 var(--ui);color:var(--muted)}section.reader{border-bottom:1px solid var(--line);padding:31px 0 29px;scroll-margin-top:6px}h2{margin:0 0 13px;font:600 clamp(23px,2.9vw,34px)/1.32 var(--serif);letter-spacing:-.018em}h3{font:650 1.12em/1.5 var(--ui);margin:1.6em 0 .4em}p{margin:.7em 0}ol,ul{padding-left:1.6em}li+li{margin:.36em 0}.lead{font:550 1.28em/1.65 var(--serif);color:var(--ink);margin:.35em 0}.quick ul{list-style:none;padding:0;margin:0}.quick li{position:relative;padding-left:16px}.quick li:before{content:"";width:5px;height:5px;position:absolute;top:.8em;left:0;background:var(--accent)}.full,.plain,.quick{display:none}body[data-mode=full] .full,body[data-mode=plain] .plain,body[data-mode=quick] .quick{display:block}.detail-entry{display:inline-flex;align-items:center;margin-top:6px;padding:2px 0;font-size:13px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}.footlink{display:inline-block;margin-top:10px;font:12px var(--ui)}.table-scroll{max-width:100%;overflow:auto;margin:13px 0}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:8px 10px}th{background:var(--panel);font-weight:600}td p,th p{margin:0}td:first-child{min-width:5.2em}code{font:.87em/1.6 var(--mono);overflow-wrap:anywhere;background:var(--panel);padding:.1em .26em;border-radius:3px}.codebox{position:relative;background:var(--codebg);color:var(--codefg);margin:16px 0;border-radius:5px;padding:10px 0 4px}.codebar{font:11px/1.4 var(--mono);display:flex;align-items:center;justify-content:space-between;padding:0 13px 7px;opacity:.9}.codebar button{color:var(--codefg);font:12px var(--ui);padding:3px 7px;border:1px solid #81948790;border-radius:3px}pre{overflow:auto;white-space:pre;margin:0;padding:10px 13px 12px;max-width:100%;font:13px/1.65 var(--mono);tab-size:4}pre code{background:none;word-break:normal;overflow-wrap:normal;padding:0;font:inherit;color:inherit}
+.hl{color:inherit;cursor:help;border-radius:.8em .3em;padding:.04em .18em;margin:0 -.03em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(104deg,transparent .9%,var(--hl1) 2.4%,var(--hl2) 5.8%,var(--hl3) 93%,var(--hl1) 96%,transparent 98%),linear-gradient(183deg,transparent 0%,var(--hlx) 7.9%,transparent 15%)}:root[data-mark=line] .hl{background:none;border-bottom:1.5px dashed var(--accent);padding:0}.tip{position:fixed;z-index:12;width:min(315px,calc(100vw - 16px));padding:12px 14px;border:1px solid var(--line);border-radius:5px;box-shadow:var(--shadow);background:var(--card);font:14px/1.55 var(--ui)}.tip strong,.tip small{display:block}.tip small{color:var(--muted);margin:1px 0 5px;font:11px/1.5 var(--mono)}.files{margin:19px 0;display:flex;flex-wrap:wrap;gap:5px 15px;font-size:13px}.bottom{padding-top:18px;color:var(--muted);font-size:12px}.fallback{display:block;width:100%;height:6em;color:var(--ink);background:var(--card)}
+@media(max-width:860px){:root{--toolbar:44px}.topin{padding:0 12px;gap:5px}.iconbtn,.modes button,.morebtn{height:36px}.hint{display:none}.frame,.toc-open-desk .frame{display:block;padding:var(--toolbar) 16px 0}.frame main{margin:auto;max-width:760px}.toc,.toc-open-desk .toc{display:none;position:fixed;top:var(--toolbar);left:0;bottom:0;width:min(290px,85vw);height:auto;z-index:5;border-right:1px solid var(--line);background:var(--paper);padding:20px 14px}.drawer .toc,.drawer.toc-open-desk .toc{display:block}.drawer .veil{display:block;position:fixed;z-index:4;inset:var(--toolbar) 0 0;background:#15231d55}.toc a{min-height:37px;align-items:center}.hero{padding:30px 0 21px}.hero h1{font-size:clamp(42px,12vw,66px)}.facts{margin-top:17px}.facts div{font-size:13px}.facts b{display:block;font-size:10px}.actions{gap:8px 14px}.settings{right:8px}.reader{overflow-wrap:anywhere}.reader h2{font-size:24px}.toc-open-desk .toc-head{display:flex}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media print{.top,.toc,.actions,.veil,.tip,.detail-entry,.codebar button{display:none!important}.frame{display:block;padding:0}.hero{padding-top:10px}pre{white-space:pre-wrap}.codebox{border:1px solid var(--line);color:#111;background:#eee}}
+</style><noscript><style>.full{display:block!important}.plain,.quick,.modes,.codebar button,#copy-ai,.toc,.top,.detail-entry,#copy-ai,.morebtn,.hint{display:none!important}.frame{display:block;max-width:800px;margin:auto;padding-top:0}.offline-nav{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:8px 12px;font:13px/1.8 var(--ui)}.offline-nav label{margin-right:7px}.offline-nav details{margin:4px 0}.offline-nav summary{cursor:pointer;color:var(--accent)}.offline-nav a{margin-right:12px;display:inline-block}.offline-nav small{color:var(--muted)}body:has(#static-plain:checked) .full,body:has(#static-quick:checked) .full{display:none!important}body:has(#static-plain:checked) .plain,body:has(#static-quick:checked) .quick{display:block!important}</style></noscript></head>
+<body data-mode="full"><a class="skip" href="#article">跳到正文</a>
+<header class="top"><div class="topin"><button id="toggle" class="iconbtn" type="button" aria-controls="sidebar" aria-expanded="true"><span class="hamb" aria-hidden="true"></span>目录</button>
+<div class="modes" role="group" aria-label="阅读模式，快捷键 1、2、3"><button type="button" data-mode="full" aria-pressed="true" title="完整（1）">完整</button><button type="button" data-mode="plain" aria-pressed="false" title="通俗（2）">通俗</button><button type="button" data-mode="quick" aria-pressed="false" title="快速（3）">快速</button></div><span class="hint" id="mode-hint"></span><button type="button" id="more" class="morebtn" aria-controls="settings" aria-expanded="false">更多 ▾</button></div></header>
+<div id="settings" class="settings" hidden><label>主题<select id="theme"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label><label>字号<select id="size"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></label><label>术语标注<select id="mark"><option value="ink">荧光笔</option><option value="line">虚线</option></select></label></div>
+<button class="veil" id="veil" aria-label="关闭目录" tabindex="-1"></button>
+<div class="frame"><aside id="sidebar" class="toc"><div class="toc-head"><span class="book" aria-hidden="true"></span>安装手册目录</div><nav id="contents" aria-label="本页章节"></nav></aside>
+<main id="article"><noscript><div class="offline-nav"><strong>阅读方式</strong> <label><input type="radio" id="static-full" name="read" checked>完整</label> <label><input type="radio" id="static-plain" name="read">通俗</label> <label><input type="radio" id="static-quick" name="read">快速</label><details><summary>展开章节目录</summary><a href="#overview">范围与证据</a> <a href="#device">核对设备和固件</a> <a href="#materials">备料与备份</a> <a href="#check">检查两种刷机模式</a> <a href="#logical">写入逻辑分区</a> <a href="#physical">写入物理分区</a> <a href="#reset">清空 Android 数据</a> <a href="#accept">首次启动与重启</a> <a href="#recovery">安装中断与回退</a> <a href="#distribution">材料来源与分发</a> <a href="#prepare">还原 15 张镜像</a> <a href="#product">重建旧 Product</a> <a href="#layout">核算 super 空间</a> <a href="#backup">冷备与覆盖还原</a></details><small>此入口停用了脚本。可直接阅读、下载离线教程或打开“交给 AI”；在支持脚本的浏览器中打开离线阅读页可使用术语卡与复制按钮。</small></div></noscript><header class="hero"><p class="model">ONEPLUS PAD 2 PRO · ERHAI</p><h1>Googlebook OS<span>国行一加平板 2 Pro 单系统安装</span></h1>
+<div class="facts"><div><b>适用设备</b>国行 OPD2413 · 16 GB + 512 GB</div><div><b>目标系统</b>Googlebook native-test-3</div><div><b>原厂起点</b>ColorOS C.35 · 原厂分区布局</div><div><b>启动条件</b>Bootloader 已解锁 · 活动 A 槽</div></div>
+<div class="alert"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2.5 18 17H2z"/><path d="M10 7v4m0 2v1"/></svg><div><strong>安装会清空全部 Android 用户数据。</strong> 先导出能打开的个人资料，再验证同机冷备。保留完整原厂容量的整机首装仍待实测。</div></div>
+<div id="ai-area"><div class="actions"><a class="primary" href="./guide-kit.zip?raw" download>下载离线教程 ↓</a><a href="./agent.md">交给 AI ↗</a><button type="button" id="copy-ai">复制给 AI 的提示</button><a id="regional-ai" hidden>国内加速 · AI 入口 ↗</a><span class="status" id="copy-status" role="status" aria-live="polite"></span></div></div></header>
+<section class="reader" id="overview" data-group="适用范围" data-short="范围与证据"><h2>适用范围与实测边界</h2><div class="full"><p>本文把已解锁的国行 OnePlus Pad 2 Pro（<span class="hl" data-k="sku" tabindex="0" role="button" aria-label="OPD2413，查看术语" title="国行型号 · 本教程覆盖的国行 OnePlus Pad 2 Pro 型号。相近名字的海外机型不在这次设备验证范围内。">OPD2413</span>，开发代号 <code>erhai</code>）从原厂 ColorOS <span class="hl" data-k="c35" tabindex="0" role="button" aria-label="C.35，查看术语" title="原厂固件基线 · 本文固定使用国行 OPD2413 的 16.0.10.600(CN01)。底层固件会影响启动，把其他版本代入需要新的兼容证据。">C.35</span> 换到 Googlebook OS <strong><span class="hl" data-k="native" tabindex="0" role="button" aria-label="native-test-3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native-test-3</span></strong>。安装保留原厂 <span class="hl" data-k="gpt" tabindex="0" role="button" aria-label="GPT，查看术语" title="物理分区表 · 描述磁盘上各个物理分区的边界与名称。本文保留原厂 GPT，在已有 super 容器内调整逻辑分配。">GPT</span> 和 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A/B，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A/B</span> 结构，在 A 槽启动 Googlebook；不需要安装 Ubuntu 或 macOS。<strong>这会清空平板全部 Android 用户数据。</strong> 完成标准是能进入桌面、完成首次设置，并在一次普通重启后解锁回到原桌面。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>本教程覆盖的条件与证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>平板</td>
+<td>国行 OPD2413，16 GB 内存、标称 512 GB。原厂布局、活动 A 槽、<span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span> 已解锁。其他容量、OPD2415、活动 B 槽和其他固件均未由本路径验证。</td>
+</tr>
+<tr class="even">
+<td>起点与目标</td>
+<td>原厂 ColorOS <code>OPD2413_16.0.10.600(CN01)</code>（C.35）→ Googlebook native-test-3。硬件镜像底座固定为 2026-10-25 的 <span class="hl" data-k="crdroid" tabindex="0" role="button" aria-label="crDroid，查看术语" title="平板适配底座 · 本文从 2026-10-25 的指定构建提取部分适配此平板的分区。使用其他日期的包会改变目标字节。">crDroid</span> 13.0，在电脑上取材。</td>
+</tr>
+<tr class="odd">
+<td>已在同型设备验证</td>
+<td>同版 C.35、A 槽写入全部 15 张镜像，格式化 Android 后完成首次设置、Wi-Fi 联网及 USB ADB 连接。一次普通重启后回到 A 槽原有桌面和设置。该设备当时已有额外分区，Android 数据分区已缩小。</td>
+</tr>
+<tr class="even">
+<td>可离线复核</td>
+<td>15 张目标镜像的发布哈希、原厂与历史安装布局的 <code>super</code> 边界、C.35 的分组限额、真实冷备 A/B 分区表的空间演算。原厂 512 GB 样本的 <code>userdata</code> 约 460 GiB；电脑上实跑 platform-tools 37.0.1 的 <code>make_f2fs</code>，生成的稀疏镜像展开后与原厂两块待格式化分区分别等长。原厂布局上从头安装、以完整容量格式化并重新启动，仍待干净设备实测。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>开始前先确认能取得材料。</strong> 这里的旧版指 crDroid 的 2026-10-25 构建。历史首装与本教程的离线复现都用过之前从发布源取得、与发布哈希一致的完整 ZIP。现在原站旧链接已失效，项目仍保留文件名和 SHA-256。请从项目维护者取得授权存档，或使用自己合法保存且哈希一致的原包。若已合法取得 15 张完整 native3 目标镜像，可直接按公开清单逐张核对后跳过重建。材料不齐，可以在电脑准备阶段停下，平板继续使用。取得与分发范围见<a href="#distribution">材料说明</a>。上游将这个版本标为实验预览，发布的 ZIP 是增量 OTA。教程只在电脑上重建目标镜像，不能在原厂 Recovery 直接旁加载该 ZIP，也不能套用另一个发布版的升级或刷机指南。上游尚未验证面向任意原厂设备的通用首装和回退。本教程到普通重启验收结束；整个周期保持 Bootloader 解锁，不执行系统 OTA。<a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/eefca437513ee03c3ba53229e41ce0c1a9f20e0e/native_install/INITIAL_INSTALL.md">上游首装边界</a> · <a href="https://github.com/thekozugroup/googlebook-pad3-os/releases/tag/native-test-3">native-test-3 发布</a> · <a href="https://github.com/crdroidandroid/android_vendor_crDroidOTA/blob/41532a66c0e63aa5d82f7cde1dbb442bfbf1fcce/erhai.json">crDroid 版本记录</a></p>
+<a class="footlink" href="./guide/README.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">这套方法适合一台特定规格的国行平板。</p><p>先对照机身和系统里的信息：型号 <span class="hl" data-k="sku" tabindex="0" role="button" aria-label="OPD2413，查看术语" title="国行型号 · 本教程覆盖的国行 OnePlus Pad 2 Pro 型号。相近名字的海外机型不在这次设备验证范围内。">OPD2413</span>、16 GB 内存、标称 512 GB，原厂 <span class="hl" data-k="c35" tabindex="0" role="button" aria-label="C.35，查看术语" title="原厂固件基线 · 本文固定使用国行 OPD2413 的 16.0.10.600(CN01)。底层固件会影响启动，把其他版本代入需要新的兼容证据。">C.35</span>，已解锁且从 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span>启动。目标只有 <span class="hl" data-k="native" tabindex="0" role="button" aria-label="native-test-3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native-test-3</span>。历史样本装入了相同的 15 张镜像，可以进桌面并正常重启，但它的 Android 数据分区已经缩小。保留出厂约 460 GiB 容量走完整条路，仍缺一次干净设备实测。</p><button class="detail-entry" type="button">查看本节完整说明 →</button></div><div class="quick"><ul>
+<li><strong>支持起点</strong>为国行 <span class="hl" data-k="sku" tabindex="0" role="button" aria-label="OPD2413，查看术语" title="国行型号 · 本教程覆盖的国行 OnePlus Pad 2 Pro 型号。相近名字的海外机型不在这次设备验证范围内。">OPD2413</span>、16 GB + 512 GB、原厂 <span class="hl" data-k="c35" tabindex="0" role="button" aria-label="C.35，查看术语" title="原厂固件基线 · 本文固定使用国行 OPD2413 的 16.0.10.600(CN01)。底层固件会影响启动，把其他版本代入需要新的兼容证据。">C.35</span>、已解锁、活动 A。</li>
+<li><strong>目标</strong>为 Googlebook OS <span class="hl" data-k="native" tabindex="0" role="button" aria-label="native-test-3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native-test-3</span>；上游 ZIP 是<span class="hl" data-k="ota" tabindex="0" role="button" aria-label="增量 OTA，查看术语" title="空中系统更新包 · 本次 native3 发布包依赖特定旧版本的数据块。在电脑上按清单取材，不把它作为原厂系统的首刷 ZIP。">增量 OTA</span>。</li>
+<li><strong>已测</strong>为同型改过布局的设备成功安装和普通重启；<strong>待测</strong>为完整原厂布局整轮安装。</li>
+<li><strong>材料</strong>可用依法取得、15 项<span class="hl" data-k="hash" tabindex="0" role="button" aria-label="哈希，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">哈希</span>一致的成品；指定 <span class="hl" data-k="crdroid" tabindex="0" role="button" aria-label="crDroid，查看术语" title="平板适配底座 · 本文从 2026-10-25 的指定构建提取部分适配此平板的分区。使用其他日期的包会改变目标字节。">crDroid</span> 旧包的原站链接已失效。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整说明 →</button></div></section>
+<section class="reader" id="device" data-group="安装步骤" data-short="核对设备和固件"><h2>1. 在 ColorOS 确认目标</h2><div class="full"><p>使用 Ubuntu Linux 电脑和 Bash。准备 Google 官方 Linux 版 <span class="hl" data-k="sdk" tabindex="0" role="button" aria-label="platform-tools，查看术语" title="Android 平台工具 · Google 发布的主机工具包，包含 adb、fastboot 和格式化所用程序。请保留完整解压目录。">platform-tools</span>，保留解压目录中的 <code>adb</code>、<code>fastboot</code> 和 <code>make_f2fs</code> 等文件，把该目录放在 PATH 前面。只用 USB 连接这一台平板，电量充足，电脑在整个操作期间保持供电且不休眠。平板在“关于本机”应显示上述容量、型号和完整系统版本；打开开发者选项、<span class="hl" data-k="adb" tabindex="0" role="button" aria-label="USB 调试，查看术语" title="Android 调试桥 · 让电脑向已启动且授权的 Android 查询属性或请求重启。格式化后往往需要在平板上重新开启、授权 USB 调试。">USB 调试</span>，在平板上允许自己的电脑连接。<a href="https://developer.android.com/tools/releases/platform-tools">Android 平台工具</a> · <a href="https://crdroid.net/erhai/13/install">erhai 机型与原厂账号准备</a></p>
+<p>在教程仓库根目录打开 Bash。以下步骤中的 <code>GUIDE</code> 是教程的绝对路径，<code>WORK</code> 是仓库外的私有工作目录。把 <code>SERIAL</code> 替换为 <code>adb devices</code> 中这台 USB 平板的标记，仅在自己电脑使用。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>set -euo pipefail
+umask 077
+GUIDE=$(pwd -P)
+WORK=&quot;$(dirname &quot;$GUIDE&quot;)/gb-work&quot;
+adb version
+fastboot --version
+test -x &quot;$(dirname &quot;$(readlink -f &quot;$(command -v fastboot)&quot;)&quot;)/make_f2fs&quot;
+adb devices
+serial=SERIAL
+prop() { adb -s &quot;$serial&quot; shell getprop &quot;$1&quot; | tr -d &#39;\r&#39;; }
+test &quot;$(prop ro.product.model)&quot; = OPD2413
+test &quot;$(prop ro.build.version.ota)&quot; = OPD2413_11.C.35_1350_202609120016
+test &quot;$(prop ro.boot.slot_suffix)&quot; = _a
+case &quot;$(prop ro.build.fingerprint)&quot; in
+  OnePlus/OPD2413/OP615EL1:16/*) ;;
+  *) echo &#39;原厂机型或 Android 基线不符，停止&#39; &gt;&amp;2; exit 1 ;;
+esac
+prop ro.product.device</code></pre></div>
+<p><code>OP615EL1</code> 是这版原厂 <span class="hl" data-k="ota" tabindex="0" role="button" aria-label="OTA，查看术语" title="空中系统更新包 · 本次 native3 发布包依赖特定旧版本的数据块。在电脑上按清单取材，不把它作为原厂系统的首刷 ZIP。">OTA</span> 的设备标识，移植资料用 <code>erhai</code>，原厂 <span class="hl" data-k="fastbootd" tabindex="0" role="button" aria-label="fastbootd，查看术语" title="用户空间刷机环境 · 由 Recovery 提供，能调整动态逻辑分区。原厂 fastbootd 与刷入新 Recovery 后的目标 fastbootd 分别承担不同步骤。">fastbootd</span> 还可能报告 <code>ossi</code>。以本节确认的型号、固件和同一条 USB 连接辨认设备。若任何命令失败、平板在 B 槽、仍然上锁、正在系统升级或不是原厂分区布局，先停止。不要靠切换<span class="hl" data-k="slot" tabindex="0" role="button" aria-label="活动槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">活动槽</span>、再次解锁或强制取消<span class="hl" data-k="snapshot" tabindex="0" role="button" aria-label="快照，查看术语" title="更新快照 · OTA 期间可能用来保留新旧系统视图。只有现场查询明确得到 none，本文的写入流程才继续。">快照</span>来满足条件。</p>
+<a class="footlink" href="./guide/README.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">先用原系统确认手里是哪一台平板。</p><p>关于本机里的型号、容量和 ColorOS 完整版本，加上电脑读出的启动槽，就像修理单上的车架号与零件号：缺一项都可能拿错说明书。连接一台 USB 设备，允许这台电脑调试。OP615EL1、<span class="hl" data-k="erhai" tabindex="0" role="button" aria-label="erhai，查看术语" title="设备代号 · 移植项目和第三方 ROM 使用的平板代号。原厂系统和 fastbootd 可能显示另一名称，确认目标仍要结合公开机型、固件和槽位。">erhai</span>、ossi 在三个环境出现，单独一个名字不能代替型号和系统版本核对。</p><button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div><div class="quick"><ul>
+<li><strong>电脑</strong>使用 Ubuntu Linux、Bash 和完整的官方 <span class="hl" data-k="sdk" tabindex="0" role="button" aria-label="platform-tools，查看术语" title="Android 平台工具 · Google 发布的主机工具包，包含 adb、fastboot 和格式化所用程序。请保留完整解压目录。">platform-tools</span>。</li>
+<li><strong>系统</strong>核对 <span class="hl" data-k="sku" tabindex="0" role="button" aria-label="OPD2413，查看术语" title="国行型号 · 本教程覆盖的国行 OnePlus Pad 2 Pro 型号。相近名字的海外机型不在这次设备验证范围内。">OPD2413</span>、<span class="hl" data-k="c35" tabindex="0" role="button" aria-label="C.35，查看术语" title="原厂固件基线 · 本文固定使用国行 OPD2413 的 16.0.10.600(CN01)。底层固件会影响启动，把其他版本代入需要新的兼容证据。">C.35</span> 完整版本和 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span>。</li>
+<li><strong>停下条件</strong>包括仍上锁、活动 B、系统升级中、自建布局或任何读取失败。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div></section>
+<section class="reader" id="materials" data-group="安装步骤" data-short="备料与备份"><h2>2. 备齐镜像、个人资料和回退入口</h2><div class="full"><ol type="1">
+<li>从合法成品核验或按<a href="#prepare">电脑备料步骤</a>重建，准备 <code>$WORK/images</code> 中的 <strong>15 张 <span class="hl" data-k="native" tabindex="0" role="button" aria-label="native3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native3</span> 镜像</strong>。完成 15 项 <span class="hl" data-k="hash" tabindex="0" role="button" aria-label="SHA-256，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">SHA-256</span> 核验后再动设备。若重新打开终端，先回教程仓库设置 <code>GUIDE</code>、<code>WORK</code> 和 <code>serial</code>。</li>
+<li>将照片、文档、聊天记录、验证码和应用所需的恢复资料导出到电脑，实际打开样本。确认能登录相关账号，在设置中移除已绑定的 Google 账号，并通过设置正常退出已开启查找设备的厂商账号，避免重置后无法通过激活。</li>
+<li>进入 <code>$WORK</code>，按<a href="#backup">冷备与回退</a>第 1–3 节操作。用 USB 临时启动救援环境，在 <strong>本机</strong> 保存并校验完整 <code>super</code>、八个 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span><span class="hl" data-k="physical" tabindex="0" role="button" aria-label="物理分区，查看术语" title="物理分区 · GPT 中有独立块设备的分区。在本文的启动链刷写阶段，命令明确选择名称以 _a 结尾的分区。">物理分区</span>、<span class="hl" data-k="gpt" tabindex="0" role="button" aria-label="GPT，查看术语" title="物理分区表 · 描述磁盘上各个物理分区的边界与名称。本文保留原厂 GPT，在已有 super 容器内调整逻辑分配。">GPT</span> 和实际数据分区容量。选择是否另备两张加密数据镜像。完成后回到 <span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span>。救援系统运行在内存，此处无需为它分区或安装它。</li>
+<li>在<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>的 GPT 文本中确认 <code>super</code> 后是原厂 <code>userdata</code>，其后没有自建系统分区。以后续<a href="#layout">布局预检</a>确认 <code>super</code> 内部的 A/B 分配。冷备后直进安装流程；若返回 ColorOS 并更新系统、切过槽或改过分区，需重新确认并备份当前状态。</li>
+</ol>
+<p>回到教程仓库根目录，<strong>在一个新的 Bash 中</strong>设置下面的变量，整个安装阶段用这一个终端。依照屏幕和实物再次确认设备标记，替换第二个 <code>SERIAL</code>。个人备份和所有提取的二进制都放在仓库外。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>set -euo pipefail
+umask 077
+GUIDE=$(pwd -P)
+WORK=&quot;$(dirname &quot;$GUIDE&quot;)/gb-work&quot;
+IMG=&quot;$WORK/images&quot;
+STOCK=&quot;$WORK/pad-rescue/stock&quot;
+serial=SERIAL
+test &quot;$(cat &quot;$STOCK/usb-target.txt&quot;)&quot; = &quot;$serial&quot;
+(cd &quot;$IMG&quot; &amp;&amp; sha256sum -c &quot;$GUIDE/native3.SHA256SUMS&quot;)
+(cd &quot;$STOCK&quot; &amp;&amp; sha256sum -c SHA256SUMS)
+python3 -B &quot;$GUIDE/tools/check_layout.py&quot; &quot;$STOCK/super.img&quot;
+fastboot devices</code></pre></div>
+<p>预检只读。看到 15 项镜像全部 OK、冷备校验通过、布局工具退出成功，且 <code>fastboot devices</code> 只列出同一台设备，再继续。任一条件不符，平板此时尚可从 Bootloader 普通重启回原系统。</p>
+<a class="footlink" href="./guide/README.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">先在电脑上集齐新系统，再给原系统留一条回家的路。</p><p>镜像相当于待装的零件，<span class="hl" data-k="hash" tabindex="0" role="button" aria-label="SHA-256，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">SHA-256</span> 像印在零件上的专属校验号。15 项全对，再导出能直接打开的照片和应用资料；随后从内存启动<span class="hl" data-k="ram" tabindex="0" role="button" aria-label="临时救援，查看术语" title="内存救援环境 · 临时从内存运行的维护系统，可在不安装另一套操作系统的情况下完成冷备。需要先验证真实根文件系统和内置分区占用状态。">临时救援</span>环境，另外做一份完整的同机系统<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>。这两种备份解决不同的问题。检查救援入口可用后，把平板留在 <span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span>。</p><button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div><div class="quick"><ul>
+<li><strong>镜像</strong>放在私有工作盘，逐张对照 15 项公开清单。</li>
+<li><strong>个人资料</strong>另行导出、打开验证，正常退出关联账号。</li>
+<li><strong><span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span></strong>包含整个 <span class="hl" data-k="super" tabindex="0" role="button" aria-label="super，查看术语" title="动态分区容器 · 承载多个 Android 逻辑分区及其映射表的大分区。回退要保存完整容器，单有一个布局文本不能恢复内容。">super</span>、八个<span class="hl" data-k="physical" tabindex="0" role="button" aria-label="物理分区，查看术语" title="物理分区 · GPT 中有独立块设备的分区。在本文的启动链刷写阶段，命令明确选择名称以 _a 结尾的分区。">物理分区</span>、<span class="hl" data-k="gpt" tabindex="0" role="button" aria-label="GPT，查看术语" title="物理分区表 · 描述磁盘上各个物理分区的边界与名称。本文保留原厂 GPT，在已有 super 容器内调整逻辑分配。">GPT</span>、真实容量和同机标记。</li>
+<li><strong>布局预检</strong>通过后继续；备份之后改过布局、槽位或系统要重新核对。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div></section>
+<section class="reader" id="check" data-group="安装步骤" data-short="检查两种刷机模式"><h2>3. 核对 Bootloader 和原厂 fastbootd</h2><div class="full"><p>下面的只读函数用于逐项核对返回值。Android 的 fastboot 将 <code>getvar</code> 的结果写到标准错误，因此这里合并读取，并按完整键名匹配。命令返回失败、读不出字段或数值不符，当前 Bash 即停止。每次跨模式重启后，<code>wait_mode</code> 会等待同一设备重新枚举并报告目标模式。超时请核实屏幕、线缆和设备标记；只重试对应的只读模式与容量检查。发生写入错误时，按最后一节处理，不要从头重放含写入的代码块。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>fb() { fastboot -s &quot;$serial&quot; &quot;$@&quot;; }
+var() {
+  local output
+  output=$(timeout 8s fastboot -s &quot;$serial&quot; getvar &quot;$1&quot; 2&gt;&amp;1) || { echo &quot;$output&quot; &gt;&amp;2; return 1; }
+  awk -v key=&quot;$1: &quot; &#39;
+    {sub(/\r$/, &quot;&quot;); sub(/^\(bootloader\) /, &quot;&quot;)}
+    index($0,key)==1 {print substr($0,length(key)+1); n++}
+    END {if(n!=1) exit 1}&#39; &lt;&lt;&lt;&quot;$output&quot;
+}
+expect() {
+  local got
+  got=$(var &quot;$1&quot;) || return 1
+  [[ $got == &quot;$2&quot; ]] || { echo &quot;$1 值不符，停止&quot; &gt;&amp;2; return 1; }
+}
+bytes() {
+  local value
+  value=$(var &quot;partition-size:$1&quot;) || return 1
+  [[ $value =~ ^0[xX][0-9a-fA-F]+$|^[0-9]+$ ]] || return 1
+  printf &#39;%d\n&#39; &quot;$value&quot;
+}
+mode() {
+  expect current-slot a || return 1
+  expect unlocked yes || return 1
+  expect is-userspace &quot;$1&quot;
+}
+wait_mode() {
+  local wanted=$1 observed deadline=$((SECONDS + 150))
+  while (( SECONDS &lt; deadline )); do
+    if observed=$(var is-userspace 2&gt;/dev/null) &amp;&amp; [[ $observed == &quot;$wanted&quot; ]]; then
+      mode &quot;$wanted&quot; || return 1
+      return 0
+    fi
+    sleep 2
+  done
+  echo &#39;同一设备未在规定时间进入目标模式，停止&#39; &gt;&amp;2
+  return 1
+}
+physical=(boot init_boot vendor_boot dtbo recovery vbmeta_system vbmeta_vendor vbmeta)
+physical_sizes=(100663296 8388608 100663296 25165824 104857600 65536 65536 65536)
+check_physical() {
+  local i p n
+  for i in &quot;${!physical[@]}&quot;; do
+    p=${physical[i]}; n=${physical_sizes[i]}
+    test &quot;$(bytes &quot;${p}_a&quot;)&quot; = &quot;$n&quot;
+    test &quot;$(stat -c %s &quot;$IMG/$p.img&quot;)&quot; = &quot;$n&quot;
+    test &quot;$(stat -c %s &quot;$STOCK/${p}_a.img&quot;)&quot; = &quot;$n&quot;
+    awk -v f=&quot;${p}_a.img&quot; &#39;$2==f {n++} END {exit n!=1}&#39; &quot;$STOCK/SHA256SUMS&quot;
+  done
+}
+mode no
+check_physical</code></pre></div>
+<p><code>is-userspace=no</code> 表示 <span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span> fastboot。现在从它重启到<strong>原厂 <span class="hl" data-k="fastbootd" tabindex="0" role="button" aria-label="fastbootd，查看术语" title="用户空间刷机环境 · 由 Recovery 提供，能调整动态逻辑分区。原厂 fastbootd 与刷入新 Recovery 后的目标 fastbootd 分别承担不同步骤。">fastbootd</span></strong>，这是能调整 <code>super</code> <span class="hl" data-k="lp" tabindex="0" role="button" aria-label="逻辑分区，查看术语" title="逻辑分区 · 在 super 中用若干物理区段拼出的分区。尺寸、所属组和真实空闲空间都要同时满足。">逻辑分区</span>的环境。此时尚未刷入 Googlebook <span class="hl" data-k="recovery" tabindex="0" role="button" aria-label="recovery，查看术语" title="恢复环境 · 可独立于正常 Android 启动的维护环境。刷入 A 槽的新 Recovery 后，再进入的 fastbootd 来自目标镜像。">recovery</span>。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>fb reboot fastboot
+wait_mode yes
+expect snapshot-update-status none
+expect super-partition-name super
+logical=(system_ext vendor odm vendor_dlkm system_dlkm product system)
+old=(879341568 631541760 1536503808 142594048 12169216 8953856 980852736)
+new=(230633472 328105984 824217600 60530688 7507968 2150932480 1112219648)
+for i in &quot;${!logical[@]}&quot;; do
+  p=${logical[i]}
+  expect &quot;is-logical:${p}_a&quot; yes
+  test &quot;$(bytes &quot;${p}_a&quot;)&quot; = &quot;${old[i]}&quot;
+  test &quot;$(stat -c %s &quot;$IMG/$p.img&quot;)&quot; = &quot;${new[i]}&quot;
+done
+expect is-logical:my_preload_a yes
+test &quot;$(bytes my_preload_a)&quot; = 1327632384
+test &quot;$(stat -c %s &quot;$STOCK/super.img&quot;)&quot; = 13304619008
+awk &#39;$2==&quot;super.img&quot; {n++} END {exit n!=1}&#39; &quot;$STOCK/SHA256SUMS&quot;
+check_data_sizes() {
+  local p saved
+  for p in metadata userdata; do
+    saved=$(awk -v p=&quot;$p&quot; &#39;$1==p &amp;&amp; NF==2 &amp;&amp; $2~/^[0-9]+$/ {print $2; n++}
+      END {if(n!=1) exit 1}&#39; &quot;$STOCK/android-sizes.txt&quot;) || return 1
+    test &quot;$(bytes &quot;$p&quot;)&quot; = &quot;$saved&quot; || return 1
+    printf &#39;%s  %s 字节\n&#39; &quot;$p&quot; &quot;$saved&quot;
+  done
+}
+check_data_sizes</code></pre></div>
+<p>只有<span class="hl" data-k="snapshot" tabindex="0" role="button" aria-label="快照，查看术语" title="更新快照 · OTA 期间可能用来保留新旧系统视图。只有现场查询明确得到 none，本文的写入流程才继续。">快照</span>状态明确为 <code>none</code> 才继续。512 GB 原厂样本的 <code>metadata</code> 为 64 MiB，<code>userdata</code> 约 460 GiB。核对所打印的两个实际字节数和备份时的读数。若发现数据分区曾经缩容或出现其他意外大小，停止。原厂 fastbootd 可能无法直接查询物理 <code>super</code> 的长度；上面已使用<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>的整分区长度和当前逻辑表分别核对。</p>
+<a class="footlink" href="./guide/README.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">名字相近的两个刷机界面，负责的分区不同。</p><p><span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span> 像机身上的维修入口，先在这里对照八个启动分区。再重启进入原厂 <span class="hl" data-k="fastbootd" tabindex="0" role="button" aria-label="fastbootd，查看术语" title="用户空间刷机环境 · 由 Recovery 提供，能调整动态逻辑分区。原厂 fastbootd 与刷入新 Recovery 后的目标 fastbootd 分别承担不同步骤。">fastbootd</span>，查看七个系统分区和一块预装分区的大小。每次换界面 USB 都会短暂消失；等对应模式重新出现，只重试读取和核对，避免重做写入。</p><button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div><div class="quick"><ul>
+<li><strong><span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span></strong>应为活动 A、已解锁、is-userspace=no，八张启动镜像和原分区等长。</li>
+<li><strong>原厂 <span class="hl" data-k="fastbootd" tabindex="0" role="button" aria-label="fastbootd，查看术语" title="用户空间刷机环境 · 由 Recovery 提供，能调整动态逻辑分区。原厂 fastbootd 与刷入新 Recovery 后的目标 fastbootd 分别承担不同步骤。">fastbootd</span></strong>应为 is-userspace=yes，<span class="hl" data-k="super" tabindex="0" role="button" aria-label="super，查看术语" title="动态分区容器 · 承载多个 Android 逻辑分区及其映射表的大分区。回退要保存完整容器，单有一个布局文本不能恢复内容。">super</span> 名称、七加一分区容量正确。</li>
+<li><strong><span class="hl" data-k="snapshot" tabindex="0" role="button" aria-label="快照，查看术语" title="更新快照 · OTA 期间可能用来保留新旧系统视图。只有现场查询明确得到 none，本文的写入流程才继续。">快照</span></strong>必须明确为 none，<span class="hl" data-k="meta" tabindex="0" role="button" aria-label="metadata，查看术语" title="Android 元数据分区 · 保存启动与加密所需的部分状态。格式化会破坏原 Android 数据恢复所需的条件。">metadata</span> 和 <span class="hl" data-k="userdata" tabindex="0" role="button" aria-label="userdata，查看术语" title="Android 用户数据分区 · 保存应用、账户与个人文件。安装会按照该设备实际完整分区长度重建文件系统并清空内容。">userdata</span> 必须与同机<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>等长。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div></section>
+<section class="reader" id="logical" data-group="安装步骤" data-short="写入逻辑分区"><h2>4. 在原厂 fastbootd 写入七张逻辑镜像</h2><div class="full"><p><strong>从这里起修改平板。</strong> 调整<span class="hl" data-k="lp" tabindex="0" role="button" aria-label="逻辑分区，查看术语" title="逻辑分区 · 在 super 中用若干物理区段拼出的分区。尺寸、所属组和真实空闲空间都要同时满足。">逻辑分区</span>会截断原 ColorOS 内容，之后无法依赖原系统启动或切换 B 槽恢复。再次确认实体平板为本次 <span class="hl" data-k="sku" tabindex="0" role="button" aria-label="OPD2413，查看术语" title="国行型号 · 本教程覆盖的国行 OnePlus Pad 2 Pro 型号。相近名字的海外机型不在这次设备验证范围内。">OPD2413</span>、私下保存的同机<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>完整，并已实际进入过<span class="hl" data-k="ram" tabindex="0" role="button" aria-label="临时救援，查看术语" title="内存救援环境 · 临时从内存运行的维护系统，可在不安装另一套操作系统的情况下完成冷备。需要先验证真实根文件系统和内置分区占用状态。">临时救援</span>环境。接下来只改 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span>的七个目标分区和 <code>my_preload_a</code>；其他已有分配（含 <span class="hl" data-k="cow" tabindex="0" role="button" aria-label="COW，查看术语" title="写时复制区 · Android 的快照机制可使用这些区段保存变更。即使看似闲置也不能据此删除，本文按已占用处理。">COW</span>）保留。</p>
+<p>先缩小五个分区，删除配套挂载表不使用的 A 槽原厂预装分区，再扩容 <span class="hl" data-k="product" tabindex="0" role="button" aria-label="Product，查看术语" title="产品分区 · 包含产品相关配置和组件。native3 构建时，旧 Product 仅供电脑还原差分，最后写入的是核验过的新镜像。">Product</span> 和 System。每次操作完成后查实际容量。删除后的明确远端错误 <code>Partition not found</code> 用来确认该表项已消失，传输错误或其他失败都应停止。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>mode yes
+expect snapshot-update-status none
+for i in 0 1 2 3 4; do
+  p=${logical[i]}_a
+  fb resize-logical-partition &quot;$p&quot; &quot;${new[i]}&quot;
+  test &quot;$(bytes &quot;$p&quot;)&quot; = &quot;${new[i]}&quot;
+done
+fb delete-logical-partition my_preload_a
+if message=$(fb getvar is-logical:my_preload_a 2&gt;&amp;1); then
+  echo &#39;my_preload_a 仍有表项，停止&#39; &gt;&amp;2; exit 1
+else
+  [[ $message == *&quot;FAILED (remote: &#39;Partition not found&#39;)&quot;* ]]
+fi
+for i in 5 6; do
+  p=${logical[i]}_a
+  fb resize-logical-partition &quot;$p&quot; &quot;${new[i]}&quot;
+  test &quot;$(bytes &quot;$p&quot;)&quot; = &quot;${new[i]}&quot;
+done</code></pre></div>
+<p>仍在<strong>原厂 fastbootd</strong>。写入七张刚通过公开哈希核验的镜像，显式指定 A 槽。每张镜像可分为多个 128 MiB 以内的传输段。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>mode yes
+expect snapshot-update-status none
+for i in &quot;${!logical[@]}&quot;; do
+  p=${logical[i]}
+  fb -S 128M flash &quot;${p}_a&quot; &quot;$IMG/$p.img&quot;
+  test &quot;$(bytes &quot;${p}_a&quot;)&quot; = &quot;${new[i]}&quot;
+done</code></pre></div>
+<a class="footlink" href="./guide/README.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">这一步开始，原来的 ColorOS 已无法作为可靠退路。</p><p>想象在同一个文件柜里重新分配隔板。先缩五格，再取掉原厂预装的一格，最后给 <span class="hl" data-k="product" tabindex="0" role="button" aria-label="Product，查看术语" title="产品分区 · 包含产品相关配置和组件。native3 构建时，旧 Product 仅供电脑还原差分，最后写入的是核验过的新镜像。">Product</span> 和 System 扩容；抽屉编号和方向不可互换。确认预装分区确实消失，再向 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span>逐张写入七个系统镜像。遇到一次失败就保留现场，参照恢复章节。</p><button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div><div class="quick"><ul>
+<li><strong>写入前</strong>确认是同机 <span class="hl" data-k="sku" tabindex="0" role="button" aria-label="OPD2413，查看术语" title="国行型号 · 本教程覆盖的国行 OnePlus Pad 2 Pro 型号。相近名字的海外机型不在这次设备验证范围内。">OPD2413</span>、<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>已验、<span class="hl" data-k="ram" tabindex="0" role="button" aria-label="临时救援，查看术语" title="内存救援环境 · 临时从内存运行的维护系统，可在不安装另一套操作系统的情况下完成冷备。需要先验证真实根文件系统和内置分区占用状态。">临时救援</span>已能启动。</li>
+<li><strong>调容量</strong>严格按缩五、删 my_preload_a、扩 product_a 和 system_a 的顺序。</li>
+<li><strong>写七张</strong>在原厂 <span class="hl" data-k="fastbootd" tabindex="0" role="button" aria-label="fastbootd，查看术语" title="用户空间刷机环境 · 由 Recovery 提供，能调整动态逻辑分区。原厂 fastbootd 与刷入新 Recovery 后的目标 fastbootd 分别承担不同步骤。">fastbootd</span> 显式使用 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span>名称。USB 异常不等于分区已删除。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div></section>
+<section class="reader" id="physical" data-group="安装步骤" data-short="写入物理分区"><h2>5. 回到 Bootloader 写八个物理分区</h2><div class="full"><p>本段会覆盖 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span>的内核、启动镜像、<span class="hl" data-k="recovery" tabindex="0" role="button" aria-label="Recovery，查看术语" title="恢复环境 · 可独立于正常 Android 启动的维护环境。刷入 A 槽的新 Recovery 后，再进入的 fastbootd 来自目标镜像。">Recovery</span> 和 <span class="hl" data-k="avb" tabindex="0" role="button" aria-label="AVB，查看术语" title="Android 启动验证 · 启动链用配套的 vbmeta 数据描述验证行为。本文要求整套镜像匹配，native3 有特定的验证标志。">AVB</span> 校验配置。确认第 4 节七张镜像各自都已成功写入、未发生断线，并有第 2 节同机的八张原始镜像。下一步会让原厂 Recovery 让位于目标 Recovery。保持 <span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span> 解锁，配套刷入清单中的三张 <code>vbmeta*</code>，不添加改写 AVB 的参数。<span class="hl" data-k="native" tabindex="0" role="button" aria-label="native3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native3</span> 顶层 AVB 标志为 3，包含关闭校验与 <span class="hl" data-k="verity" tabindex="0" role="button" aria-label="dm-verity，查看术语" title="块级完整性验证 · Android 可用哈希树在读取分区时校验数据。native3 的顶层 AVB 设置关闭相关校验。">dm-verity</span> 的设置。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>fb reboot bootloader
+wait_mode no
+check_physical
+for p in &quot;${physical[@]}&quot;; do
+  fb flash &quot;${p}_a&quot; &quot;$IMG/$p.img&quot;
+done</code></pre></div>
+<a class="footlink" href="./guide/README.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">系统内容放好之后，再换引导系统使用的那组文件。</p><p>回到 <span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span>，核对屏幕与同一台设备。这里的八个<span class="hl" data-k="physical" tabindex="0" role="button" aria-label="物理分区，查看术语" title="物理分区 · GPT 中有独立块设备的分区。在本文的启动链刷写阶段，命令明确选择名称以 _a 结尾的分区。">物理分区</span>需要成套使用，像门锁、钥匙和识别钥匙的控制器。先检查全部大小，按完整模式中的顺序写入，包括配套的三张 <span class="hl" data-k="avb" tabindex="0" role="button" aria-label="AVB，查看术语" title="Android 启动验证 · 启动链用配套的 vbmeta 数据描述验证行为。本文要求整套镜像匹配，native3 有特定的验证标志。">AVB</span> 镜像。写入中断时不要启动系统。</p><button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div><div class="quick"><ul>
+<li><strong>先决条件</strong>为七张逻辑镜像全部成功，同机八张原始镜像可用。</li>
+<li><strong><span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span></strong>确认 is-userspace=no、活动 A、仍已解锁。</li>
+<li><strong>八张成套写入</strong>，使用提供的 <span class="hl" data-k="avb" tabindex="0" role="button" aria-label="AVB，查看术语" title="Android 启动验证 · 启动链用配套的 vbmeta 数据描述验证行为。本文要求整套镜像匹配，native3 有特定的验证标志。">AVB</span> 配置并保持 Bootloader 解锁。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div></section>
+<section class="reader" id="reset" data-group="安装步骤" data-short="清空 Android 数据"><h2>6. 在目标 fastbootd 清空 Android 数据</h2><div class="full"><p>八项都成功后，从 <span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span> 重启到刚刷入的 <strong>目标 <span class="hl" data-k="fastbootd" tabindex="0" role="button" aria-label="fastbootd，查看术语" title="用户空间刷机环境 · 由 Recovery 提供，能调整动态逻辑分区。原厂 fastbootd 与刷入新 Recovery 后的目标 fastbootd 分别承担不同步骤。">fastbootd</span></strong>。先核对<span class="hl" data-k="slot" tabindex="0" role="button" aria-label="活动槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">活动槽</span>、模式、<span class="hl" data-k="snapshot" tabindex="0" role="button" aria-label="快照，查看术语" title="更新快照 · OTA 期间可能用来保留新旧系统视图。只有现场查询明确得到 none，本文的写入流程才继续。">快照</span>、七个<span class="hl" data-k="lp" tabindex="0" role="button" aria-label="逻辑分区，查看术语" title="逻辑分区 · 在 super 中用若干物理区段拼出的分区。尺寸、所属组和真实空闲空间都要同时满足。">逻辑分区</span>，以及两块待格式化分区的字节数。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>fb reboot fastboot
+wait_mode yes
+expect snapshot-update-status none
+for i in &quot;${!logical[@]}&quot;; do
+  test &quot;$(bytes &quot;${logical[i]}_a&quot;)&quot; = &quot;${new[i]}&quot;
+done
+check_data_sizes</code></pre></div>
+<p><strong>下面将永久清除这台 <span class="hl" data-k="sku" tabindex="0" role="button" aria-label="OPD2413，查看术语" title="国行型号 · 本教程覆盖的国行 OnePlus Pad 2 Pro 型号。相近名字的海外机型不在这次设备验证范围内。">OPD2413</span> 的原 Android 加密信息、应用和所有本地用户文件。</strong> 此时应能在电脑上打开已经导出的个人资料，同机 <code>super</code> 和启动链备份已通过校验，屏幕显示 fastbootd，活动槽为 A。确认接受此次清除，且两个分区大小仍与自己的记录一致，再单独执行下一段。使用设备报告的完整分区容量建立 <span class="hl" data-k="f2fs" tabindex="0" role="button" aria-label="F2FS，查看术语" title="闪存文件系统 · Android 用户数据使用的文件系统。本文在目标 fastbootd 明确格式化两个分区，并在首启后核对 /data 的挂载类型。">F2FS</span>，命令没有指定固定的 <code>userdata</code> 尺寸。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>test &quot;$(cat &quot;$STOCK/usb-target.txt&quot;)&quot; = &quot;$serial&quot;
+mode yes
+expect snapshot-update-status none
+check_data_sizes
+fb -S 128M format:f2fs metadata
+fb -S 128M format:f2fs userdata
+check_data_sizes
+fb reboot</code></pre></div>
+<p>历史目标 fastbootd 将这两块物理分区的类型报告为 <code>raw</code>，指定 <code>format:f2fs</code> 时出现类型提示。每个格式化命令都应成功完成写入；工具缺失、容量不符、<code>FAILED</code> 或断线时停止，不要把警告和写入失败混在一起。</p>
+<a class="footlink" href="./guide/README.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">只有准备好舍弃旧数据，才执行格式化。</p><p>八个启动分区都写好后，再重启一次，这次进入的是新系统配套的 <span class="hl" data-k="fastbootd" tabindex="0" role="button" aria-label="fastbootd，查看术语" title="用户空间刷机环境 · 由 Recovery 提供，能调整动态逻辑分区。原厂 fastbootd 与刷入新 Recovery 后的目标 fastbootd 分别承担不同步骤。">fastbootd</span>。把屏幕上的两块分区与同机<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>相对照。<span class="hl" data-k="meta" tabindex="0" role="button" aria-label="metadata，查看术语" title="Android 元数据分区 · 保存启动与加密所需的部分状态。格式化会破坏原 Android 数据恢复所需的条件。">metadata</span> 保存加密相关信息，<span class="hl" data-k="userdata" tabindex="0" role="button" aria-label="userdata，查看术语" title="Android 用户数据分区 · 保存应用、账户与个人文件。安装会按照该设备实际完整分区长度重建文件系统并清空内容。">userdata</span> 保存应用和文件。两者格式化后，新系统才有干净的数据空间；原文件要靠事先导出的副本取回。</p><button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div><div class="quick"><ul>
+<li><strong>目标 <span class="hl" data-k="fastbootd" tabindex="0" role="button" aria-label="fastbootd，查看术语" title="用户空间刷机环境 · 由 Recovery 提供，能调整动态逻辑分区。原厂 fastbootd 与刷入新 Recovery 后的目标 fastbootd 分别承担不同步骤。">fastbootd</span></strong>确认活动 A、<span class="hl" data-k="snapshot" tabindex="0" role="button" aria-label="快照，查看术语" title="更新快照 · OTA 期间可能用来保留新旧系统视图。只有现场查询明确得到 none，本文的写入流程才继续。">快照</span> none，七个<span class="hl" data-k="lp" tabindex="0" role="button" aria-label="逻辑分区，查看术语" title="逻辑分区 · 在 super 中用若干物理区段拼出的分区。尺寸、所属组和真实空闲空间都要同时满足。">逻辑分区</span>和两块数据区长度都对。</li>
+<li><strong>清除确认</strong>先打开电脑上的个人备份；接受清空后才进行两个 <span class="hl" data-k="f2fs" tabindex="0" role="button" aria-label="F2FS，查看术语" title="闪存文件系统 · Android 用户数据使用的文件系统。本文在目标 fastbootd 明确格式化两个分区，并在首启后核对 /data 的挂载类型。">F2FS</span> 格式化。</li>
+<li><strong>先 <span class="hl" data-k="meta" tabindex="0" role="button" aria-label="metadata，查看术语" title="Android 元数据分区 · 保存启动与加密所需的部分状态。格式化会破坏原 Android 数据恢复所需的条件。">metadata</span> 后 <span class="hl" data-k="userdata" tabindex="0" role="button" aria-label="userdata，查看术语" title="Android 用户数据分区 · 保存应用、账户与个人文件。安装会按照该设备实际完整分区长度重建文件系统并清空内容。">userdata</span></strong>，各用本机完整容量。失败、断线时停止，不发重启。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div></section>
+<section class="reader" id="accept" data-group="验收与恢复" data-short="首次启动与重启"><h2>7. 首次启动和普通重启验收</h2><div class="full"><ol type="1">
+<li>保持供电，等 Googlebook 欢迎页出现。首次启动会初始化数据，期间 <span class="hl" data-k="adb" tabindex="0" role="button" aria-label="ADB，查看术语" title="Android 调试桥 · 让电脑向已启动且授权的 Android 查询属性或请求重启。格式化后往往需要在平板上重新开启、授权 USB 调试。">ADB</span> 可能暂时不出现。若明显反复重启、进入 <span class="hl" data-k="recovery" tabindex="0" role="button" aria-label="Recovery，查看术语" title="恢复环境 · 可独立于正常 Android 启动的维护环境。刷入 A 槽的新 Recovery 后，再进入的 fastbootd 来自目标镜像。">Recovery</span> 或出现重新格式化提示，先查下节。</li>
+<li>在平板上走完首次设置，用触屏进入桌面，连接 Wi-Fi 并实际打开网页。在设置中开启开发者选项、USB 调试，重新授权自己的电脑。运行 <code>adb devices</code> 确认同一条 USB 连接；新版系统显示的标记若有变化，依实物和列表重新设置 <code>serial</code>。</li>
+<li>读取版本、槽位和数据文件系统。<span class="hl" data-k="native" tabindex="0" role="button" aria-label="native3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native3</span> 实机曾返回 <code>OPD2413</code>、<code>erhai</code>、<code>Googlebook/erhai/erhai:17/GBOS/3:user/release-keys</code>、槽位 <code>_a</code> 和 <code>sys.boot_completed=1</code>。上游为此版本写入 <code>ro.googlebook.pad3.release_sequence=3</code>；优先核对发布序号、完整指纹和槽位。目标系统的 <code>/data</code> 应已挂载 <span class="hl" data-k="f2fs" tabindex="0" role="button" aria-label="F2FS，查看术语" title="闪存文件系统 · Android 用户数据使用的文件系统。本文在目标 fastbootd 明确格式化两个分区，并在首启后核对 /data 的挂载类型。">F2FS</span>，<code>df</code> 的文件系统可用容量会小于<span class="hl" data-k="physical" tabindex="0" role="button" aria-label="物理分区，查看术语" title="物理分区 · GPT 中有独立块设备的分区。在本文的启动链刷写阶段，命令明确选择名称以 _a 结尾的分区。">物理分区</span>。</li>
+</ol>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>adb -s &quot;$serial&quot; shell getprop ro.product.model
+adb -s &quot;$serial&quot; shell getprop ro.product.device
+adb -s &quot;$serial&quot; shell getprop ro.googlebook.pad3.release_sequence
+adb -s &quot;$serial&quot; shell getprop ro.build.fingerprint
+adb -s &quot;$serial&quot; shell getprop ro.boot.slot_suffix
+adb -s &quot;$serial&quot; shell getprop sys.boot_completed
+adb -s &quot;$serial&quot; shell cat /proc/mounts | tr -d &#39;\r&#39; | awk &#39;
+  $2==&quot;/data&quot; {print $2, $3; if ($3==&quot;f2fs&quot;) ok=1} END {exit !ok}&#39;
+adb -s &quot;$serial&quot; shell df -h /data</code></pre></div>
+<ol start="4" type="1">
+<li>记住一项自己可辨认的设置，例如显示字号。执行普通重启，等锁屏或桌面出现，再用自己的凭据解锁。复查上述属性、Wi-Fi 和该设置。如果仍是 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span> native3、已回到原有桌面、设置保留，此次单系统安装通过基本验收。</li>
+</ol>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>adb -s &quot;$serial&quot; reboot
+# 平板重新启动、解锁并允许 USB 调试后执行
+adb -s &quot;$serial&quot; shell getprop sys.boot_completed
+adb -s &quot;$serial&quot; shell getprop ro.boot.slot_suffix
+adb -s &quot;$serial&quot; shell getprop ro.googlebook.pad3.release_sequence
+adb -s &quot;$serial&quot; shell getprop ro.build.fingerprint</code></pre></div>
+<p>native3 有上游已确认的自动旋转问题，重启并登录后横竖屏切换可能失效。当前公开版本的普通重启验收看发布序号、A 槽、解锁回桌面和设置保留；旋转请单独记录。上游修正来自后续未公开构建，不能用它推定本版已修复。<a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/eefca437513ee03c3ba53229e41ce0c1a9f20e0e/LAUNCH_READINESS.md">上游已知问题</a> · <a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/eefca437513ee03c3ba53229e41ce0c1a9f20e0e/build_native_userspace.py#L148">发布序号写入实现</a></p>
+<a class="footlink" href="./guide/README.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">看到欢迎页只是第一步，还要证明普通重启能保留设置。</p><p>完成首次设置，连上 Wi-Fi 实际打开网页，重新授权 <span class="hl" data-k="adb" tabindex="0" role="button" aria-label="USB 调试，查看术语" title="Android 调试桥 · 让电脑向已启动且授权的 Android 查询属性或请求重启。格式化后往往需要在平板上重新开启、授权 USB 调试。">USB 调试</span>。检查版本、<span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span>和数据文件系统，改一个看得出来的设置，例如字号。普通重启，解锁，再看同一桌面、联网和字号是否保留。<span class="hl" data-k="native" tabindex="0" role="button" aria-label="native3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native3</span> 登录后自动旋转可能失效，上游已记录，应单独写下现象。</p><button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div><div class="quick"><ul>
+<li><strong>首次启动</strong>走完设置、触控进桌面、Wi-Fi 能打开网页，重新授权 <span class="hl" data-k="adb" tabindex="0" role="button" aria-label="ADB，查看术语" title="Android 调试桥 · 让电脑向已启动且授权的 Android 查询属性或请求重启。格式化后往往需要在平板上重新开启、授权 USB 调试。">ADB</span>。</li>
+<li><strong>版本</strong>核对 release_sequence=3、<span class="hl" data-k="native" tabindex="0" role="button" aria-label="native3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native3</span> 完整指纹、_a、boot_completed=1 和 /data 为 <span class="hl" data-k="f2fs" tabindex="0" role="button" aria-label="F2FS，查看术语" title="闪存文件系统 · Android 用户数据使用的文件系统。本文在目标 fastbootd 明确格式化两个分区，并在首启后核对 /data 的挂载类型。">F2FS</span>。</li>
+<li><strong>普通重启</strong>解锁回到同一桌面，设置保留即通过基本验收。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div></section>
+<section class="reader" id="recovery" data-group="验收与恢复" data-short="安装中断与回退"><h2>中断时从哪里恢复</h2><div class="full"><div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>发生时点</th>
+<th>可采取的动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>尚未调整分区</td>
+<td>在 <span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span> 或原厂 <span class="hl" data-k="fastbootd" tabindex="0" role="button" aria-label="fastbootd，查看术语" title="用户空间刷机环境 · 由 Recovery 提供，能调整动态逻辑分区。原厂 fastbootd 与刷入新 Recovery 后的目标 fastbootd 分别承担不同步骤。">fastbootd</span> 对同一台平板执行 <code>fastboot -s "$serial" reboot</code>，可返回原系统。</td>
+</tr>
+<tr class="even">
+<td>已开始调整<span class="hl" data-k="lp" tabindex="0" role="button" aria-label="逻辑分区，查看术语" title="逻辑分区 · 在 super 中用若干物理区段拼出的分区。尺寸、所属组和真实空闲空间都要同时满足。">逻辑分区</span>或刷镜像</td>
+<td>停在可用的 fastboot 界面，记录失败的分区和步骤。不要继续格式化、切 B、删除 <span class="hl" data-k="cow" tabindex="0" role="button" aria-label="COW，查看术语" title="写时复制区 · Android 的快照机制可使用这些区段保存变更。即使看似闲置也不能据此删除，本文按已占用处理。">COW</span>、刷别人的 <code>super</code> 或重锁。可进入 Bootloader 后临时启动救援环境，按<a href="#stock-restore">同机覆盖还原</a>恢复原始整块 <code>super</code> 和八个<span class="hl" data-k="physical" tabindex="0" role="button" aria-label="物理分区，查看术语" title="物理分区 · GPT 中有独立块设备的分区。在本文的启动链刷写阶段，命令明确选择名称以 _a 结尾的分区。">物理分区</span>。</td>
+</tr>
+<tr class="odd">
+<td>已清空数据，或 Googlebook 无法正常启动</td>
+<td>恢复原始系统分区后，按<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>说明选择同次数据镜像或原厂 <span class="hl" data-k="recovery" tabindex="0" role="button" aria-label="Recovery，查看术语" title="恢复环境 · 可独立于正常 Android 启动的维护环境。刷入 A 槽的新 Recovery 后，再进入的 fastbootd 来自目标镜像。">Recovery</span> 清空数据。旧加密密钥可能已经失效，个人文件应从安装前导出副本取回。</td>
+</tr>
+<tr class="even">
+<td>无法进入 Bootloader 或启动已验证的 RAM 救援入口</td>
+<td>停止写入，联系一加官方维修。本教程不覆盖 EDL、授权线刷和其他机型的救砖包。</td>
+</tr>
+</tbody>
+</table></div>
+<p>Git 中收录教程、公开发布校验值和离线工具。所有厂商、Google、Android 及第三方镜像须由设备所有者自行合法取得；设备备份、日志和身份信息请留在自己的私有工作目录。</p>
+<a class="footlink" href="./guide/README.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">先弄清故障发生在哪一步，再决定是否覆盖还原。</p><p>如果只是查信息，通常可以从当前 fastboot 界面普通重启回原系统。已经调整隔板或写入文件，A 和 B 可能指向同一片实际空间；换槽并不能拿回原内容。按<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>附页恢复完整 <span class="hl" data-k="super" tabindex="0" role="button" aria-label="super，查看术语" title="动态分区容器 · 承载多个 Android 逻辑分区及其映射表的大分区。回退要保存完整容器，单有一个布局文本不能恢复内容。">super</span> 和八张原启动镜像。旧数据能否解开，还取决于设备上的加密状态。</p><button class="detail-entry" type="button">查看本节完整说明 →</button></div><div class="quick"><ul>
+<li><strong>未动分区</strong>可普通重启回 ColorOS。</li>
+<li><strong>有过写入</strong>保留 fastboot/救援入口，从同机全备恢复；不要切 B、清<span class="hl" data-k="snapshot" tabindex="0" role="button" aria-label="快照，查看术语" title="更新快照 · OTA 期间可能用来保留新旧系统视图。只有现场查询明确得到 none，本文的写入流程才继续。">快照</span>或重新上锁。</li>
+<li><strong>数据已清除</strong>优先用明文导出副本；无法进 <span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span> 或 <span class="hl" data-k="ram" tabindex="0" role="button" aria-label="RAM 救援，查看术语" title="内存救援环境 · 临时从内存运行的维护系统，可在不安装另一套操作系统的情况下完成冷备。需要先验证真实根文件系统和内置分区占用状态。">RAM 救援</span>时联系官方维修。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整说明 →</button></div></section>
+<section class="reader" id="distribution" data-group="分项手册" data-short="材料来源与分发"><h2>材料来源与分发</h2><div class="full"><h3 id="distribution-已有-15-张目标镜像">已有 15 张目标镜像</h3>
+<p>如果你已经依法取得同一版 <span class="hl" data-k="native" tabindex="0" role="button" aria-label="native-test-3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native-test-3</span> 的全部 15 张<strong>原始分区镜像</strong>，可以省去 <span class="hl" data-k="crdroid" tabindex="0" role="button" aria-label="crDroid，查看术语" title="平板适配底座 · 本文从 2026-10-25 的指定构建提取部分适配此平板的分区。使用其他日期的包会改变目标字节。">crDroid</span>、Google 恢复包、旧版管理器和 <span class="hl" data-k="product" tabindex="0" role="button" aria-label="Product，查看术语" title="产品分区 · 包含产品相关配置和组件。native3 构建时，旧 Product 仅供电脑还原差分，最后写入的是核验过的新镜像。">Product</span> 构建工具的下载。把 15 张镜像放入教程仓库旁的 <code>gb-work/images</code>。在<strong>教程仓库根目录</strong>的 Linux Bash 运行下面的命令。清单来自已固定整包 <span class="hl" data-k="hash" tabindex="0" role="button" aria-label="SHA-256，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">SHA-256</span> 的 native3 <span class="hl" data-k="ota" tabindex="0" role="button" aria-label="OTA，查看术语" title="空中系统更新包 · 本次 native3 发布包依赖特定旧版本的数据块。在电脑上按清单取材，不把它作为原厂系统的首刷 ZIP。">OTA</span> 分区表，由教程提供。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>set -e
+GUIDE=$(pwd -P)
+WORK=&quot;$(dirname &quot;$GUIDE&quot;)/gb-work&quot;
+(cd &quot;$WORK/images&quot; &amp;&amp; sha256sum --strict -c &quot;$GUIDE/native3.SHA256SUMS&quot;)</code></pre></div>
+<p>须看到 <strong>15 行 OK</strong> 且命令退出码为零。之后回到主教程，完成机型与固件检查、个人数据导出、同机<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>、布局检查和安装。若只有经授权取得的旧 Product 底图，也可以跳过构建这一个中间文件，在电脑上配合固定 native3 和 crDroid 原包复原 15 张镜像。仅有 native3 OTA 两个分片，无法从零刷入。<a href="./guide/native3.SHA256SUMS?raw">15 项核验清单</a> · <a href="#prepare">整套复原</a> · <a href="#product">仅检查旧 Product</a> · <a href="#overview">主教程</a></p>
+<h3 id="distribution-再分发依据">再分发依据</h3>
+<p>以下结论针对本教程固定的构建。核对 SHA-256 可以证明文件内容一致；公开托管或代传一个文件，还需要权利人许可或其他适用的法律依据。移植作者把供体材料再分发、完整内核与模块源码及原创代码许可列为待解决事项。未查到覆盖这 15 张镜像的统一再分发许可。<a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/eefca437513ee03c3ba53229e41ce0c1a9f20e0e/LAUNCH_READINESS.md">上游发布条件</a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>涉及的文件</th>
+<th>核实到的范围与获取方式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>system.img</code>、<code>system_ext.img</code>、<code>product.img</code> 及旧 Product 底图</td>
+<td>来自移植系统与 Googlebook 供体。Google 的恢复说明供相应 Googlebook 用户为自己的机型制作恢复介质。Google 服务条款对其软件授予个人、不可转让的使用许可，并另行承认开源组件的许可。未找到允许将整份 <span class="hl" data-k="mica" tabindex="0" role="button" aria-label="mica R2，查看术语" title="Google donor 设备 · 上游固定版本的 Google 恢复镜像，仅在电脑提取构建所需的旧 Product。它不是供这台平板整盘写入的 ROM。">mica R2</span> 或含其专有组件的平板镜像公开转存的条款。按适用条款从原发布者获取所需材料。<a href="https://support.google.com/googlebook/answer/17452429">Googlebook 恢复说明</a> · <a href="https://policies.google.com/terms?hl=zh-CN">Google 服务条款</a> · <a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/eefca437513ee03c3ba53229e41ce0c1a9f20e0e/inputs.json">固定供体</a></td>
+</tr>
+<tr class="even">
+<td><code>boot.img</code>、<code>dtbo.img</code>、<code>odm.img</code>、<code>vendor.img</code>、<code>system_dlkm.img</code>、<code>vendor_dlkm.img</code>、<code>vendor_boot.img</code>、<code>vbmeta.img</code>、<code>vbmeta_system.img</code>、<code>vbmeta_vendor.img</code></td>
+<td>这十项取自指定 crDroid 或经适配、填充生成。设备树的构建文件有 Apache-2.0 标识，仓库同时列出从厂商固件取用的专有库与固件。未找到涵盖这些现成分区文件的统一许可。可复用自己依法取得的同版原包。公开链接可指向项目的版本记录与许可说明。<a href="https://github.com/crdroidandroid/android_device_oneplus_erhai/blob/24633e3fbf51c4b425589b6fd356d436e9dfc527/device.mk">设备构建文件</a> · <a href="https://github.com/crdroidandroid/android_device_oneplus_erhai/blob/24633e3fbf51c4b425589b6fd356d436e9dfc527/proprietary-files.txt">专有文件</a> · <a href="https://crdroid.net/legal">crDroid 条款</a></td>
+</tr>
+<tr class="odd">
+<td><code>init_boot.img</code>、<code>recovery.img</code>、native3 OTA 分片</td>
+<td>由移植作者通过 OTA 发布。<code>init_boot</code> 含适配过的 SukiSU 启动组件。固定的 41100 上游源码根目录使用 GPLv3，内核目录使用 GPLv2；单独分发相应二进制须按各自许可提供对应源码、修改说明与必要声明。其他启动内容、Recovery、整份增量仍需分别取得依据。直接取作者发布，复用本教程已校验的成品时无需单独安装新版管理器。<a href="https://github.com/thekozugroup/googlebook-pad3-os/releases/tag/native-test-3">原始发布</a> · <a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/eefca437513ee03c3ba53229e41ce0c1a9f20e0e/native_install/source-pins.json">组件固定版本</a> · <a href="https://github.com/SukiSU-Nova/SukiSU-Nova/blob/e67b14e6bbbbd3e67f24df658a01d3e73a64159c/LICENSE">SukiSU GPLv3</a> · <a href="https://github.com/SukiSU-Nova/SukiSU-Nova/blob/e67b14e6bbbbd3e67f24df658a01d3e73a64159c/kernel/LICENSE">内核 GPLv2</a></td>
+</tr>
+<tr class="even">
+<td>重建用的旧管理器、Android SDK、RAM 救援包、ColorOS</td>
+<td>旧管理器 40994 用于重现旧 Product，APK 版本与摘要见固定清单。SDK 可按官方条款下载。救援项目的 GPLv2 覆盖原创集成代码，其 NOTICE 单列第三方固件。ColorOS 和同机冷备保留在自己的工作盘上。上述材料各有独立来源。<a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/c9b46eda9979832b015494d1db2acef543538f76/native_install/source-pins.json">旧管理器固定清单</a> · <a href="https://developer.android.google.cn/tools/releases/platform-tools?hl=zh-cn">SDK 条款及下载</a> · <a href="https://github.com/yzddmr6/onepluspad-2pro-mainline/blob/v0.12.2/NOTICE">救援项目 NOTICE</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>许可明确且确实用得上的独立组件包括电脑端的 liblz4 1.10.0（库为 BSD-2-Clause，命令行程序通常为 GPL-2.0-or-later）和 erofs-utils 1.9.4（按固定提交的 COPYING 及各文件声明）。需要本地编译时可从原发行版软件仓库或项目源码取得。即使满足这些工具自己的再分发条件，它们也不赋予对输入 ROM 或生成镜像的再分发许可。<a href="https://github.com/lz4/lz4/blob/v1.10.0/LICENSE">liblz4 固定许可</a> · <a href="https://github.com/erofs/erofs-utils/blob/f36cadb5c563995ab3aa8572a60ed6b721b9557d/COPYING">erofs-utils 固定许可</a></p>
+<h3 id="distribution-中国大陆读者的下载入口">中国大陆读者的下载入口</h3>
+<ul>
+<li><strong>ADB、fastboot 和 SDK</strong> 可从 Android 开发者中国站进入官方平台工具下载页或 SDK Manager。桌面 Ubuntu 的编译依赖可使用发行版签名的软件源；清华 TUNA 提供 x86 主机镜像和配置说明，需确认包版本符合 Product 配方。<a href="https://developer.android.google.cn/tools/releases/platform-tools?hl=zh-cn">Android 官方中文页</a> · <a href="https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/">清华 TUNA 的 Ubuntu 软件源说明</a></li>
+<li><strong>ROM 和救援附件</strong>优先使用各发布者的下载。Google 固定 mica R2 直链已用字节范围请求核对 ZIP 文件头和 7,601,781,259 字节总长，完整下载后仍需核对 SHA-256。GitHub Release 附件可以在有权使用并能正常访问的平台下载，再离线复制至操作电脑。两边核对同一份清单，通常可以省掉大文件重复下载。<a href="https://dl.google.com/device/recovery/mica-user/16560795/recovery.zip">Google 固定 R2</a> · <a href="https://github.com/thekozugroup/googlebook-pad3-os/releases/tag/native-test-3">native3 两个分片</a> · <a href="https://github.com/yzddmr6/onepluspad-2pro-mainline/releases/tag/v0.12.2">救援附件</a></li>
+<li><strong>crDroid 旧版</strong>可在 SourceForge 的下载页通过 “Problems Downloading?” 选择项目分发镜像。2026-12-02 实际请求多个镜像，均未取得 10 月 25 日这份指定 ZIP。若已有合法副本，按固定长度及 SHA-256 校验；否则请通过设备项目的支持入口询问授权存档。没有在中国大陆运营商线路上测试上述入口，也未核实这套 ROM 的获授权境内公共镜像。<a href="https://crdroid.net/blog/2022-07-03-how-to-use-SourceForge-mirror">crDroid 镜像说明</a> · <a href="https://github.com/crdroidandroid/android_vendor_crDroidOTA/blob/41532a66c0e63aa5d82f7cde1dbb442bfbf1fcce/erhai.json">固定文件记录</a> · <a href="https://crdroid.net/erhai/13">设备支持入口</a></li>
+</ul>
+<a class="footlink" href="./guide/DISTRIBUTION.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">已经有合法的完整镜像，就先证明它们确实是同一版。</p><p>把 15 张成品留在私有工作盘，拿发布包给出的 <span class="hl" data-k="hash" tabindex="0" role="button" aria-label="SHA-256，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">SHA-256</span> 逐项比对。单个旧安装包下载不到时，可以联系原维护者。允许下载或自己重建，和允许把打包后的镜像再公开分发，是两件要分别查清的事。</p><button class="detail-entry" type="button">查看本节完整说明 →</button></div><div class="quick"><ul>
+<li><strong>成品路线</strong>要求 15 张目标都合法取得，逐项<span class="hl" data-k="hash" tabindex="0" role="button" aria-label="哈希，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">哈希</span>一致。</li>
+<li><strong>原站缺包</strong>可询问维护者获取授权存档；换另一个日期不能复现。</li>
+<li><strong>公开分享</strong>只提供教程、公开指纹和核验工具，第三方内容按各自条款处理。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整说明 →</button></div></section>
+<section class="reader" id="prepare" data-group="分项手册" data-short="还原 15 张镜像"><h2>在电脑还原 15 张镜像</h2><div class="full"><p>保持平板断开。本节在 Linux 的本地文件系统内完成。准备 Python 3.11 或更新版、Git、curl、lz4 命令行和 sha256sum。仓库旁的私有工作目录预留至少 35 GiB，设备备份另算。<a href="#product">Product 重建说明</a>列有该步另外用到的工具。</p>
+<h3 id="prepare-1-建工作目录">1. 建工作目录</h3>
+<p>在教程仓库根目录打开 Bash，后续命令使用同一终端。选择你有写权限、没有同名工作目录的位置。</p>
+<div class="codebox"><div class="codebar"><span>sh</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="sh"><code>set -eu
+umask 077
+GUIDE=&quot;$(pwd -P)&quot;
+WORK=&quot;$(dirname &quot;$GUIDE&quot;)/gb-work&quot;
+mkdir &quot;$WORK&quot;
+cd &quot;$WORK&quot;
+git clone https://github.com/thekozugroup/googlebook-pad3-os.git upstream
+git -C upstream checkout --detach eefca437513ee03c3ba53229e41ce0c1a9f20e0e</code></pre></div>
+<p>只使用所需版本并遵守来源条款。所有下载、生成镜像和备份留在自己的电脑上。这里使用上游源码的 <span class="hl" data-k="erofs" tabindex="0" role="button" aria-label="EROFS，查看术语" title="只读文件系统 · 构建 Product 时使用的只读镜像格式。工具版本、压缩参数和文件属性都会影响最终字节。">EROFS</span> 和启动镜像处理函数。上游示例的机型、发布版与固件支持说明见<a href="https://github.com/thekozugroup/googlebook-pad3-os/tree/eefca437513ee03c3ba53229e41ce0c1a9f20e0e">固定源码</a>。</p>
+<h3 id="prepare-2-准备三个来源验证整包">2. 准备三个来源，验证整包</h3>
+<p><strong>Googlebook <span class="hl" data-k="native" tabindex="0" role="button" aria-label="native-test-3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native-test-3</span>。</strong> 下载同一发布的两段和发布者的校验清单。两段分别为 1,073,741,824 和 383,353,446 字节。按文件名拼接一次，得到的标准 ZIP 包含 <code>payload.bin</code>、<code>payload_properties.txt</code> 和 <span class="hl" data-k="ota" tabindex="0" role="button" aria-label="OTA，查看术语" title="空中系统更新包 · 本次 native3 发布包依赖特定旧版本的数据块。在电脑上按清单取材，不把它作为原厂系统的首刷 ZIP。">OTA</span> 元数据。发布说明限定了从 native2 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span>更新的情形。本教程只把它当成电脑上的镜像来源。<a href="https://github.com/thekozugroup/googlebook-pad3-os/releases/tag/native-test-3">native3 发布页</a> · <a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/eefca437513ee03c3ba53229e41ce0c1a9f20e0e/updates/erhai/stable.json">固定版 OTA 描述</a></p>
+<div class="codebox"><div class="codebar"><span>sh</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="sh"><code>BASE=https://github.com/thekozugroup/googlebook-pad3-os/releases/download/native-test-3
+for file in GoogleBook-erhai-native.zip.part001 GoogleBook-erhai-native.zip.part002 SHA256SUMS.txt; do
+  curl -fL --retry 3 -C - -o &quot;$file&quot; &quot;$BASE/$file&quot;
+done
+sha256sum -c &lt;&lt;&#39;SUMS&#39;
+3036e59ba392d5f9ec3dd200f385e02a33d82b539aa709b52a883481942459ed  GoogleBook-erhai-native.zip.part001
+1592bbeb35fe4c80b4098c96706b92a2207fe28330ef1fd3929a915959d0104f  GoogleBook-erhai-native.zip.part002
+SUMS
+cat GoogleBook-erhai-native.zip.part001 GoogleBook-erhai-native.zip.part002 &gt; native3.zip
+echo &#39;c8b160e87f952d17344a8cad2cbe96c51d16980a95c48637fcc7e9263594663b  native3.zip&#39; | sha256sum -c -</code></pre></div>
+<p><strong><span class="hl" data-k="crdroid" tabindex="0" role="button" aria-label="crDroid，查看术语" title="平板适配底座 · 本文从 2026-10-25 的指定构建提取部分适配此平板的分区。使用其他日期的包会改变目标字节。">crDroid</span> 的平板硬件层。</strong> 准备 <code>crDroidAndroid-17.0-20261025-erhai-v13.0.zip</code>，放到 <code>$WORK</code>。整包为 1,896,863,407 字节。项目的历史发布记录保存了这个文件名、尺寸、<span class="hl" data-k="hash" tabindex="0" role="button" aria-label="哈希，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">哈希</span>和下载位置。2026-12-02 检查时，原下载链接和多个镜像返回 404。如链接失效，请通过 crDroid 的官方支持渠道询问该构建的授权存档，或使用自己合法保存的原版 ZIP。取得同哈希文件后继续。原厂 <span class="hl" data-k="c35" tabindex="0" role="button" aria-label="C.35，查看术语" title="原厂固件基线 · 本文固定使用国行 OPD2413 的 16.0.10.600(CN01)。底层固件会影响启动，把其他版本代入需要新的兼容证据。">C.35</span> 和当时仍能下载的 8 个 crDroid 11 月构建均已比对 OTA 分区清单。所需的 10 个底座分区在每个候选包中都是 0 项匹配。换用这些包会中止还原。<a href="https://github.com/crdroidandroid/android_vendor_crDroidOTA/blob/41532a66c0e63aa5d82f7cde1dbb442bfbf1fcce/erhai.json">项目历史发布记录</a> · <a href="https://sourceforge.net/projects/crdroid/files/erhai/13.x/crDroidAndroid-17.0-20261025-erhai-v13.0.zip/download">原始下载页</a> · <a href="https://crdroid.net/erhai/13">机型支持入口</a></p>
+<div class="codebox"><div class="codebar"><span>sh</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="sh"><code>echo &#39;7beba96ab641233a0b9f57d461f5a74590cfe7b3165e3f8e8020e827a1846046  crDroidAndroid-17.0-20261025-erhai-v13.0.zip&#39; | sha256sum -c -</code></pre></div>
+<p><strong>Google mica R2。</strong> 锁定 build 16560795 的恢复包，7,601,781,259 字节。Google 当前恢复目录可能另列新版本，使用下面的固定地址。这个笔记本镜像只在电脑上提取 Product。完整原盘和内部 Product 也有独立上游哈希。<a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/eefca437513ee03c3ba53229e41ce0c1a9f20e0e/inputs.json">移植项目锁定的 Google 输入</a> · <a href="https://dl.google.com/device/recovery/mica-user/16560795/recovery.zip">Google 原包</a></p>
+<div class="codebox"><div class="codebar"><span>sh</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="sh"><code>curl -fL --retry 3 -C - -o mica-R2.zip \
+  https://dl.google.com/device/recovery/mica-user/16560795/recovery.zip
+echo &#39;65e29058bfab7caa7061b11d432bed9e81ee3bd7af560d924a3b1746e38efef2  mica-R2.zip&#39; | sha256sum -c -</code></pre></div>
+<h3 id="prepare-3-先重建-product再还原整套">3. 先重建 Product，再还原整套</h3>
+<p>按 <a href="#product">Product 重建说明</a>得到 <code>$WORK/product-native2.img</code> 后回到本节。这里的 native2 是 native3 差分所需的旧 Product 字节，平板全程仍然断开。上游发布页的 native-test-2 ZIP 同样是增量包，整个过程无需下载它。<a href="https://github.com/thekozugroup/googlebook-pad3-os/releases/tag/native-test-2">native2 发布说明</a></p>
+<div class="codebox"><div class="codebar"><span>sh</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="sh"><code>cd &quot;$WORK&quot;
+python3 -B &quot;$GUIDE/tools/prepare_images.py&quot; \
+  --ota &quot;$WORK/native3.zip&quot; \
+  --crdroid &quot;$WORK/crDroidAndroid-17.0-20261025-erhai-v13.0.zip&quot; \
+  --product &quot;$WORK/product-native2.img&quot; \
+  --upstream &quot;$WORK/upstream&quot; \
+  --output &quot;$WORK/images&quot;
+(cd &quot;$WORK/images&quot; &amp;&amp; sha256sum -c &quot;$GUIDE/native3.SHA256SUMS&quot;)</code></pre></div>
+<p>最后一条应显示 <strong>15 项全部 OK</strong>。工具先校验两个整包和旧 Product，按两个 OTA 的分区清单复原数据，逐张通过 native3 的目标哈希后才生成 <code>images</code> 目录。采用全新的输出目录。失败可以改正输入后重跑。要复查已生成的目录，单独执行最后一条命令即可。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>目标镜像</th>
+<th>字节来源</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>init_boot</code>、<code>recovery</code>、<code>system</code>、<code>system_ext</code></td>
+<td>native3 payload 中的完整替换块</td>
+</tr>
+<tr class="even">
+<td><code>product</code></td>
+<td>从核验过的旧 Product 取 SOURCE_COPY 块，与 native3 中的替换块按目标偏移组合</td>
+</tr>
+<tr class="odd">
+<td><code>boot</code>、<code>dtbo</code>、<code>odm</code>、<code>vendor</code>、<code>system_dlkm</code>、<code>vendor_dlkm</code></td>
+<td>固定 crDroid payload，提取后与 native3 目标逐字节哈希相符</td>
+</tr>
+<tr class="even">
+<td><code>vbmeta</code>、<code>vbmeta_system</code>、<code>vbmeta_vendor</code></td>
+<td>提取 crDroid 的 AVB 镜像，各自用零填充至 native3 指定的 65,536 字节</td>
+</tr>
+<tr class="odd">
+<td><code>vendor_boot</code></td>
+<td>由固定上游函数修改 crDroid 的 first-stage fstab 以挂载 EROFS，并核验完整镜像</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="./guide/native3.SHA256SUMS?raw">15 张镜像的校验清单</a>取自 native3 发布包 <code>DeltaArchiveManifest.partitions[].new_partition_info.hash</code>。整份 ZIP 的 SHA-256 将分区哈希和操作一同固定。清单只适用于这次目标输出。<a href="https://android.googlesource.com/platform/system/update_engine/+/dc84c2552b2d4cf00d2a843cb1c091d99d0499f1/update_metadata.proto">AOSP payload 字段定义</a> · <a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/eefca437513ee03c3ba53229e41ce0c1a9f20e0e/native_install/fstab.py">上游 fstab 处理</a></p>
+<a class="footlink" href="./guide/PREPARE.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">用电脑把<span class="hl" data-k="ota" tabindex="0" role="button" aria-label="增量包，查看术语" title="空中系统更新包 · 本次 native3 发布包依赖特定旧版本的数据块。在电脑上按清单取材，不把它作为原厂系统的首刷 ZIP。">增量包</span>需要的旧零件补齐，再还原成 15 张新镜像。</p><p>先核验 <span class="hl" data-k="native" tabindex="0" role="button" aria-label="native3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native3</span> 分片合并后的整包、固定日期的 <span class="hl" data-k="crdroid" tabindex="0" role="button" aria-label="crDroid，查看术语" title="平板适配底座 · 本文从 2026-10-25 的指定构建提取部分适配此平板的分区。使用其他日期的包会改变目标字节。">crDroid</span> 全量包和 Google <span class="hl" data-k="mica" tabindex="0" role="button" aria-label="mica R2，查看术语" title="Google donor 设备 · 上游固定版本的 Google 恢复镜像，仅在电脑提取构建所需的旧 Product。它不是供这台平板整盘写入的 ROM。">mica R2</span>。旧 <span class="hl" data-k="product" tabindex="0" role="button" aria-label="Product，查看术语" title="产品分区 · 包含产品相关配置和组件。native3 构建时，旧 Product 仅供电脑还原差分，最后写入的是核验过的新镜像。">Product</span> 决定哪些旧字节能被沿用，重建后的整套镜像还要逐张对公开指纹。此阶段平板保持断开；两条材料路线的最终核验标准相同。</p><button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div><div class="quick"><ul>
+<li><strong>三份来源</strong>均核对固定版本、字节数和整包<span class="hl" data-k="hash" tabindex="0" role="button" aria-label="哈希，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">哈希</span>。</li>
+<li><strong><span class="hl" data-k="product" tabindex="0" role="button" aria-label="Product，查看术语" title="产品分区 · 包含产品相关配置和组件。native3 构建时，旧 Product 仅供电脑还原差分，最后写入的是核验过的新镜像。">Product</span> 底图</strong>由专门附页准备，作为电脑上的差分输入。</li>
+<li><strong>最后 15 项</strong>都要显示 OK，输出目录与教程仓库分开保存。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div></section>
+<section class="reader" id="product" data-group="分项手册" data-short="重建旧 Product"><h2>重建旧 Product</h2><div class="full"><p>这一页在电脑上做。目标只有一个文件 <code>$WORK/product-native2.img</code>。它给 <span class="hl" data-k="native" tabindex="0" role="button" aria-label="native3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native3</span> 的增量指令提供旧的数据块，<strong>请勿刷入平板</strong>。若你已经合法持有这张底图，可直接核对本页最后的 <span class="hl" data-k="hash" tabindex="0" role="button" aria-label="SHA-256，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">SHA-256</span>。若已经备齐全部 15 张成品并通过<a href="./guide/native3.SHA256SUMS?raw">整套校验</a>，直接回主教程备份设备。</p>
+<h3 id="product-准备工具和旧组件">准备工具和旧组件</h3>
+<p>沿用 <a href="#prepare">PREPARE.md</a> 的 Linux Bash、<code>GUIDE</code>、<code>WORK</code>、<code>$WORK/mica-R2.zip</code> 与固定版本的 <code>$WORK/upstream</code>。使用 Linux 本地、支持<span class="hl" data-k="sparse" tabindex="0" role="button" aria-label="稀疏文件，查看术语" title="稀疏镜像 · 用短表示压缩零块或重复块，可表示远大于文件本身的分区。应区别镜像文件长度、展开后容量及设备实际分区容量。">稀疏文件</span>和硬链接的文件系统，如 ext4。工作目录放在教程和上游源码目录之外，避开云同步目录。需要 Python 3.11 或更高、Git、带 <code>javac</code> 的 JDK、Android SDK，以及带 LZ4HC 的 <span class="hl" data-k="erofs" tabindex="0" role="button" aria-label="erofs-utils，查看术语" title="只读文件系统 · 构建 Product 时使用的只读镜像格式。工具版本、压缩参数和文件属性都会影响最终字节。">erofs-utils</span> <strong>1.9.4</strong>、liblz4 <strong>1.10.0</strong>。检查器用 OpenJDK 24 生成过匹配的字节。其他 JDK 以工具的输出哈希为准。<a href="https://jdk.java.net/archive/">JDK 归档</a> · <a href="https://developer.android.com/tools/sdkmanager">Android SDK 命令行工具</a> · <a href="https://github.com/erofs/erofs-utils/tree/f36cadb5c563995ab3aa8572a60ed6b721b9557d">erofs-utils 固定源码</a></p>
+<p>在 Debian 系发行版可先查询 <code>apt-cache policy erofs-utils liblz4-1</code>。若发行版提供上述版本，安装软件包后继续；旧版工具无法复现该文件系统。已有 liblz4 1.10.0 开发包时，也可以在工作目录编译固定版 EROFS 工具。下列命令所需构建依赖为 Git、C 编译器、make、autoconf、automake、libtool、pkg-config、uuid-dev、liblz4-dev 和 zlib1g-dev。工具安装到自己的工作目录。<a href="https://github.com/erofs/erofs-utils/blob/f36cadb5c563995ab3aa8572a60ed6b721b9557d/README">上游编译说明</a></p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>cd &quot;$WORK&quot;
+# 已有符合版本的工具，可跳过这个子 shell
+(
+  set -eu
+  git clone --depth 1 --branch v1.9.4 https://github.com/erofs/erofs-utils.git erofs-src
+  cd erofs-src
+  test &quot;$(git rev-parse HEAD)&quot; = f36cadb5c563995ab3aa8572a60ed6b721b9557d
+  ./autogen.sh
+  ./configure --prefix=&quot;$WORK/erofs-tools&quot;
+  make -j2
+  make install
+)
+export PATH=&quot;$WORK/erofs-tools/bin:$PATH&quot;
+mkfs.erofs -V
+command -v dump.erofs fsck.erofs javac java</code></pre></div>
+<p>在 Android Studio 的 SDK Manager 或已安装的 <code>sdkmanager</code> 中，接受官方条款并取得 <strong>Android 37.2 平台</strong>和 <strong>36.0.0 构建工具</strong>。下方 <code>ANDROID_HOME</code> 指向你自己的 SDK 根目录。两个 JAR 都是电脑上的编译工具。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>sdkmanager &quot;platforms;android-37.2&quot; &quot;build-tools;36.0.0&quot;
+test -s &quot;$ANDROID_HOME/platforms/android-37.2/android.jar&quot;
+test -s &quot;$ANDROID_HOME/build-tools/36.0.0/lib/d8.jar&quot;</code></pre></div>
+<p>从上游仓库取 native2 时代的两份 Java 源码和配套启动脚本。其余 EROFS 处理使用 PREPARE 固定的新提交。旧管理器是 SukiSU <strong>4.2.1 / 40994</strong>。上游原下载链接已失效，下面的存档附件按移植作者固定的 SHA-256 校验；只取该 APK。整个过程无需启动 APK、向设备安装 Root 或生成签名密钥。<a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/c9b46eda9979832b015494d1db2acef543538f76/native_install/source-pins.json">旧版固定清单</a> · <a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/c9b46eda9979832b015494d1db2acef543538f76/native_install/manager/build_checker.py">上游检查器构建方法</a></p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>cd &quot;$WORK&quot;
+set -euo pipefail
+mkdir native2-source
+git -C upstream archive c9b46eda9979832b015494d1db2acef543538f76 \
+  native_install/manager native_install/install-sukisu-manager.sh | tar -x -C native2-source
+curl -fL --retry 3 -o manager.apk \
+  &#39;https://github.com/AuroraMythweaver/iqoo-neo9-ghostlock-pc/releases/download/v1.1/SukiSU-Ultra-v4.2.1-40994-arm64-v8a.apk&#39;
+echo &#39;c7f69280cf468e8415c585ff31f963d0147386831217a1e89b822afddc5f40ed  manager.apk&#39; | sha256sum -c -
+python3 -B &quot;$GUIDE/tools/prepare_product.py&quot; checker native2-source \
+  &quot;$ANDROID_HOME/platforms/android-37.2/android.jar&quot; \
+  &quot;$ANDROID_HOME/build-tools/36.0.0/lib/d8.jar&quot; checker.jar</code></pre></div>
+<h3 id="product-在电脑上生成并核验底图">在电脑上生成并核验底图</h3>
+<p>下面的命令先核对 Google 恢复 ZIP，再从中读 <span class="hl" data-k="gpt" tabindex="0" role="button" aria-label="GPT，查看术语" title="物理分区表 · 描述磁盘上各个物理分区的边界与名称。本文保留原厂 GPT，在已有 super 容器内调整逻辑分配。">GPT</span> 和动态分区表，取出 <code>product_a</code>。它通过上游工具重建平板属性、开机动画和旧组件，保留文件权限、扩展属性和硬链接。旧 <span class="hl" data-k="product" tabindex="0" role="button" aria-label="Product，查看术语" title="产品分区 · 包含产品相关配置和组件。native3 构建时，旧 Product 仅供电脑还原差分，最后写入的是核验过的新镜像。">Product</span> 沿用序号 1 的构建属性，配方使用时间戳 <code>1793231861</code>。整张输出必须与 native3 增量声明的旧分区一致。构建过程中临时文件的表观大小可能很大，Linux 上用 <code>du -h</code> 查看实际占用。<a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/eefca437513ee03c3ba53229e41ce0c1a9f20e0e/native_install/product_cleanup.py">Product 基准摘要</a> · <a href="https://github.com/thekozugroup/googlebook-pad3-os/blob/eefca437513ee03c3ba53229e41ce0c1a9f20e0e/inputs.json">Google R2 与原始分区摘要</a></p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>cd &quot;$WORK&quot;
+python3 -B &quot;$GUIDE/tools/prepare_product.py&quot; image \
+  &quot;$WORK/upstream&quot; &quot;$WORK/native2-source&quot; &quot;$WORK/mica-R2.zip&quot; \
+  &quot;$WORK/manager.apk&quot; &quot;$WORK/checker.jar&quot; &quot;$WORK/product-native2.img&quot;
+echo &#39;0aa9d298d39ae416f6b7ab0569b440b080ff9c63d9d79c8db80ea40519d17c6f  product-native2.img&#39; | sha256sum -c -</code></pre></div>
+<p>通过后回到 <a href="#prepare">15 张目标镜像的组装步骤</a>。如校验失败，先核对工具版本、源码提交和输入哈希；这一步可以在电脑上反复执行。</p>
+<a class="footlink" href="./guide/PRODUCT.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">旧 <span class="hl" data-k="product" tabindex="0" role="button" aria-label="Product，查看术语" title="产品分区 · 包含产品相关配置和组件。native3 构建时，旧 Product 仅供电脑还原差分，最后写入的是核验过的新镜像。">Product</span> 是电脑上的拼图底板，不能刷到平板。</p><p><span class="hl" data-k="native" tabindex="0" role="button" aria-label="native3，查看术语" title="Googlebook 目标发布 · 本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。">native3</span> 更新包里有些片段只写了「从旧位置复制」。要造出新 Product，先从合法的 Google 固定恢复镜像、锁定的工具和上游源码生成指纹完全吻合的旧 Product。已有合法且<span class="hl" data-k="hash" tabindex="0" role="button" aria-label="哈希，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">哈希</span>一致的底图可以直接使用。</p><button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div><div class="quick"><ul>
+<li><strong>工具</strong>使用固定版本的 <span class="hl" data-k="erofs" tabindex="0" role="button" aria-label="erofs-utils，查看术语" title="只读文件系统 · 构建 Product 时使用的只读镜像格式。工具版本、压缩参数和文件属性都会影响最终字节。">erofs-utils</span>、liblz4 以及附页列出的 JDK/SDK。</li>
+<li><strong>在电脑构建</strong>并核对旧 <span class="hl" data-k="product" tabindex="0" role="button" aria-label="Product，查看术语" title="产品分区 · 包含产品相关配置和组件。native3 构建时，旧 Product 仅供电脑还原差分，最后写入的是核验过的新镜像。">Product</span> 的 <span class="hl" data-k="hash" tabindex="0" role="button" aria-label="SHA-256，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">SHA-256</span>；失败时修正本地输入。</li>
+<li><strong>下一步</strong>回到整套镜像组装，旧 Product 永远只作输入。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div></section>
+<section class="reader" id="layout" data-group="分项手册" data-short="核算 super 空间"><h2>核算 super 空间</h2><div class="full"><p>沿用主教程中的 <code>GUIDE</code> 和 <code>WORK</code>。在第一次写入前，用<strong>这台平板、这次安装前</strong>的完整原始 <code>super.img</code> 运行。镜像按字节<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>并已独立校验；如果使用了压缩归档，先在仓库外解压。Python 3 工具仅读取文件头里的 <span class="hl" data-k="lp" tabindex="0" role="button" aria-label="LP，查看术语" title="逻辑分区 · 在 super 中用若干物理区段拼出的分区。尺寸、所属组和真实空闲空间都要同时满足。">LP</span> 分区表。</p>
+<div class="codebox"><div class="codebar"><span>sh</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="sh"><code>python3 -B &quot;$GUIDE/tools/check_layout.py&quot; &quot;$WORK/pad-rescue/stock/super.img&quot;</code></pre></div>
+<p>退出码为 0 表示 <span class="hl" data-k="c35" tabindex="0" role="button" aria-label="C.35，查看术语" title="原厂固件基线 · 本文固定使用国行 OPD2413 的 16.0.10.600(CN01)。底层固件会影响启动，把其他版本代入需要新的兼容证据。">C.35</span> 的起始容量、分组限额与空间模拟通过。其他结果请停止。若备份后启动了会更新系统的 Android、更换了<span class="hl" data-k="slot" tabindex="0" role="button" aria-label="活动槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">活动槽</span>或做过分区操作，重新获取并核验当前冷备。<span class="hl" data-k="snapshot" tabindex="0" role="button" aria-label="快照，查看术语" title="更新快照 · OTA 期间可能用来保留新旧系统视图。只有现场查询明确得到 none，本文的写入流程才继续。">快照</span>是否空闲要在实际安装时另查。LP 表本身无法证明当前活动槽、设备身份、固件版本或备份的数据区完整。</p>
+<h4 id="layout-工具如何计算">工具如何计算</h4>
+<ul>
+<li>读取 A、B 两份 LP 的几何、主副本和校验和。限定本教程覆盖的 C.35 格式、单个 <code>super</code>、七个目标的 C.35 初始大小，以及准备删除的 <code>my_preload_a</code> 的分组和容量。C.35 全量 <span class="hl" data-k="ota" tabindex="0" role="button" aria-label="OTA，查看术语" title="空中系统更新包 · 本次 native3 发布包依赖特定旧版本的数据块。在电脑上按清单取材，不把它作为原厂系统的首刷 ZIP。">OTA</span> 的 manifest 可作前七项和组限额的独立对照。<code>my_preload_a</code> 要以设备上实际分配为准。</li>
+<li>在 A 表内先缩小 <code>system_ext_a</code>、<code>vendor_a</code>、<code>odm_a</code>、<code>vendor_dlkm_a</code> 和 <code>system_dlkm_a</code>，再移除 <code>my_preload_a</code>，最后为 <code>product_a</code>、<code>system_a</code> 扩容。其余逻辑分区和已有 <span class="hl" data-k="cow" tabindex="0" role="button" aria-label="COW，查看术语" title="写时复制区 · Android 的快照机制可使用这些区段保存变更。即使看似闲置也不能据此删除，本文按已占用处理。">COW</span> 区段全部视为占用。组限额和物理区段必须同时够用。模拟按 1 MiB 对齐，不依赖分区末尾的碎片。设备实际分配的区段可能略有不同。<a href="https://android.googlesource.com/platform/system/core/+/a3b721a32242006b59cb12bd62c9133632af3a2d/fs_mgr/liblp/builder.cpp">AOSP liblp 分配器</a></li>
+<li>B 表用于计算七张镜像可能覆盖多少 B 槽引用的物理空间；同一物理区段可以在 A、B 两份表中分别出现。切到 B 不构成回退方案。完整冷备覆盖 A、B 两套映射及共享的数据区段。<a href="https://android.googlesource.com/platform/system/core/+/a3b721a32242006b59cb12bd62c9133632af3a2d/fs_mgr/liblp/include/liblp/metadata_format.h">AOSP LP 磁盘结构</a></li>
+</ul>
+<h4 id="layout-在-opd2413-上有哪些证据">在 OPD2413 上有哪些证据</h4>
+<p>512 GB 型号的原厂布局与历史安装布局具有相同的 <code>super</code> 起止位置。<code>userdata</code> 位于单独的 GPT 分区，扩大或缩小它都不会增加 <code>super</code> 的空间。单系统安装使用现有 <code>userdata</code> 容量，后续格式化会清除其中内容。</p>
+<p>同版 C.35 的真实冷备 LP 主副本均通过校验。完整表含额外的 <code>system_dlkm_oki</code> 和 <code>system_dlkm_ogki</code> 分配（A、B 各自带槽后缀），此前 Android 的 <code>lpdump</code> 文本没有展示这两项。保留它们后，按上述顺序模拟余约 766 MiB，七张写入镜像的模拟区段与 B 表重叠约 4.29 GiB。这些数值描述一次样本；其他设备应运行工具检查自身冷备。历史安装成功时设备已有额外分区，保留原厂大容量 <code>userdata</code> 的全新安装仍待实机验收。</p>
+<a class="footlink" href="./guide/LAYOUT.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">额定存储足够大，不代表存放系统文件的那一格也够大。</p><p><span class="hl" data-k="super" tabindex="0" role="button" aria-label="super，查看术语" title="动态分区容器 · 承载多个 Android 逻辑分区及其映射表的大分区。回退要保存完整容器，单有一个布局文本不能恢复内容。">super</span> 是独立的系统容器，<span class="hl" data-k="userdata" tabindex="0" role="button" aria-label="userdata，查看术语" title="Android 用户数据分区 · 保存应用、账户与个人文件。安装会按照该设备实际完整分区长度重建文件系统并清空内容。">userdata</span> 则是隔壁的数据区。增大后者并不能给前者腾空间。预检直接读取同机完整<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>的实际分区映射，把已有占用、分组限额和 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A/B，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A/B</span> 共享区段都算进去。通过只说明离线分配可行，<span class="hl" data-k="snapshot" tabindex="0" role="button" aria-label="快照，查看术语" title="更新快照 · OTA 期间可能用来保留新旧系统视图。只有现场查询明确得到 none，本文的写入流程才继续。">快照</span>和设备身份仍需现场检查。</p><button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div><div class="quick"><ul>
+<li><strong>输入</strong>是这台设备本次安装前、完整且已核验的原始 <span class="hl" data-k="super" tabindex="0" role="button" aria-label="super，查看术语" title="动态分区容器 · 承载多个 Android 逻辑分区及其映射表的大分区。回退要保存完整容器，单有一个布局文本不能恢复内容。">super</span> <span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>。</li>
+<li><strong>保留</strong>现有 A 分区和 <span class="hl" data-k="cow" tabindex="0" role="button" aria-label="COW，查看术语" title="写时复制区 · Android 的快照机制可使用这些区段保存变更。即使看似闲置也不能据此删除，本文按已占用处理。">COW</span> 占用，B 表不作为额外空间。</li>
+<li><strong>通过范围</strong>是离线布局；现场继续核对槽位、<span class="hl" data-k="snapshot" tabindex="0" role="button" aria-label="快照，查看术语" title="更新快照 · OTA 期间可能用来保留新旧系统视图。只有现场查询明确得到 none，本文的写入流程才继续。">快照</span>和实际大小。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div></section>
+<section class="reader" id="backup" data-group="分项手册" data-short="冷备与覆盖还原"><h2>原厂冷备与覆盖还原</h2><div class="full"><p>先在 ColorOS 里把照片、文档、聊天记录、验证器和需要的应用数据单独导出，在电脑上实际打开几个文件，确认外部账号的登录和恢复方式。Android 的文件加密与安全硬件有关。即使完整备份了密文，重置后也未必能用原凭据解开。能直接打开的个人备份最重要。</p>
+<p>本文在 <strong>Linux 电脑的 Bash</strong> 中操作，适用于主教程的国行 <span class="hl" data-k="sku" tabindex="0" role="button" aria-label="OPD2413，查看术语" title="国行型号 · 本教程覆盖的国行 OnePlus Pad 2 Pro 型号。相近名字的海外机型不在这次设备验证范围内。">OPD2413</span>、16 GB + 512 GB、<span class="hl" data-k="c35" tabindex="0" role="button" aria-label="C.35，查看术语" title="原厂固件基线 · 本文固定使用国行 OPD2413 的 16.0.10.600(CN01)。底层固件会影响启动，把其他版本代入需要新的兼容证据。">C.35</span>、原厂布局、<span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span>、<span class="hl" data-k="bl" tabindex="0" role="button" aria-label="Bootloader，查看术语" title="引导加载程序 · 操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。">Bootloader</span> 已解锁。电脑需有 Python 3、Git、curl、OpenSSH 客户端、GNU coreutils、iproute2 和 Android <span class="hl" data-k="sdk" tabindex="0" role="button" aria-label="platform-tools，查看术语" title="Android 平台工具 · Google 发布的主机工具包，包含 adb、fastboot 和格式化所用程序。请保留完整解压目录。">platform-tools</span>。可在从 USB 启动的 Linux 电脑上操作，把文件存到自己容量足够的加密硬盘。以下所有工作目录均建在教程仓库外。只连接要操作的这一台平板，备份和恢复期间让设备保持供电充足、电脑不休眠。</p>
+<p><span class="hl" data-k="ram" tabindex="0" role="button" aria-label="临时救援，查看术语" title="内存救援环境 · 临时从内存运行的维护系统，可在不安装另一套操作系统的情况下完成冷备。需要先验证真实根文件系统和内置分区占用状态。">临时救援</span>环境由 <code>fastboot boot</code> 放入内存，通过 USB 下载只读 squashfs，再在内存上启动桌面。它不要求 ColorOS 有 root。曾在同型 C.35 的一台改过布局的设备上，以这个入口冷读并校验启动链、<span class="hl" data-k="super" tabindex="0" role="button" aria-label="super，查看术语" title="动态分区容器 · 承载多个 Android 逻辑分区及其映射表的大分区。回退要保存完整容器，单有一个布局文本不能恢复内容。">super</span> 和数据；原厂布局下从头安装再恢复的整轮演练仍待实测。AOSP 对 <code>fastboot fetch</code> 有构建类型、分区名等限制，不能据此读取量产机的完整 super。<a href="https://github.com/yzddmr6/onepluspad-2pro-mainline/releases/tag/v0.12.2">救援镜像发布</a> · <a href="https://github.com/yzddmr6/onepluspad-2pro-mainline/blob/v0.12.2/initramfs/init-ncm">临时启动实现</a> · <a href="https://source.android.com/docs/core/architecture/bootloader/fastbootd">Android fastbootd</a></p>
+<h3 id="backup-1-在电脑准备救援镜像">1. 在电脑准备救援镜像</h3>
+<p>打开终端，进入自己选好的私密工作盘。下方建一个新目录。后续命令通过同一个 Bash 会话保留变量。再次救援时可复用这个目录和已经授权的镜像，见第 2 节。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>set -euo pipefail
+umask 077
+mkdir pad-rescue &amp;&amp; cd pad-rescue
+base=$PWD
+tag=v0.12.2
+prefix=ubuntu-pad2pro-$tag
+mkdir files serve stock
+git clone --depth 1 --branch &quot;$tag&quot; https://github.com/yzddmr6/onepluspad-2pro-mainline.git rescue-source
+test &quot;$(git -C rescue-source rev-parse HEAD)&quot; = 7b862f9066dbc53f8646e7513188c7adb4400280
+release=&quot;https://github.com/yzddmr6/onepluspad-2pro-mainline/releases/download/$tag&quot;
+
+(
+  cd files
+  for f in SHA256SUMS &quot;$prefix&quot;-setup-boot.{img,manifest.json} &quot;$prefix&quot;-rootfs.squashfs.part{0,1,2}; do
+    curl -fL --retry 3 -o &quot;$f&quot; &quot;$release/$f&quot;
+  done
+  echo &#39;72a14198917e2520af5cba9410a7041874d82055ad133611388eb176be893cf2  SHA256SUMS&#39; | sha256sum -c -
+  sha256sum -c --ignore-missing SHA256SUMS
+  cat &quot;$prefix&quot;-rootfs.squashfs.part{0,1,2} &gt; ../serve/rootfs.squashfs
+)
+echo &#39;50476a50a792fd21eca27264ceb49347b67504e492703fb4577205de6e4da450  serve/rootfs.squashfs&#39; | sha256sum -c -
+
+ssh-keygen -q -t ed25519 -C OPD2413 -N &#39;&#39; -f rescue-key
+python3 rescue-source/tools/authorize-setup-ssh.py \
+  &quot;files/$prefix-setup-boot.img&quot; rescue-key.pub setup-local.img</code></pre></div>
+<p><code>serve</code> 里只放上面校验过的公共根镜像。另开一个终端，进入同一个 <code>pad-rescue</code> 目录，运行 <code>python3 -m http.server 8088 --directory serve</code>，在救援桌面可连接后按 Ctrl+C 即可关掉。HTTP 服务会监听电脑的网络接口，勿将备份、密钥或个人文件放进这个目录。</p>
+<h3 id="backup-2-临时启动并验证救援通道">2. 临时启动并验证救援通道</h3>
+<p>如已关闭最初的终端，请重新进入之前的 <code>pad-rescue</code> 目录，在该目录打开 Bash 并重新设置以下变量。文件服务器需重新在另一个终端启动。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>set -euo pipefail
+umask 077
+base=$PWD
+prefix=ubuntu-pad2pro-v0.12.2
+test -s &quot;$base/setup-local.img&quot;</code></pre></div>
+<p>在 ColorOS 开启 USB 调试并允许自己的电脑连接。从 <code>adb devices</code> 确认本机标记，把下面的 <code>SERIAL</code> 换成该值。已在 Bootloader 时跳过 <code>adb</code>。核对平板页面、连接线和槽位，要求 <code>current-slot: a</code>、<code>unlocked: yes</code>、<code>is-userspace: no</code>。如果已经刷过部分镜像而活动槽发生变化，停在 Bootloader 核实情况。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>serial=SERIAL
+adb -s &quot;$serial&quot; reboot bootloader
+fastboot -s &quot;$serial&quot; getvar current-slot
+fastboot -s &quot;$serial&quot; getvar unlocked
+fastboot -s &quot;$serial&quot; getvar is-userspace</code></pre></div>
+<p>在同一终端运行下面的命令临时启动，切勿把 <code>boot</code> 改成 <code>flash</code>。额外的 <code>getvar product</code> 值可随 Bootloader 实现而异，前一阶段已核实的型号、固件与设备标记才用于确认目标。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>fastboot -s &quot;$serial&quot; boot &quot;$base/setup-local.img&quot;</code></pre></div>
+<p>等电脑识别新 USB 网卡，运行 <code>ip -br link</code>。默认 USB DHCP 会给电脑分配镜像所需地址。若没有，核实新增的 USB 接口名，用下面的命令把发布清单指定的地址加到该接口。这个地址必须经 USB 到达平板。若与现有网络冲突，断开冲突的网络再试。首次下载可能遇到 USB 重新枚举，保持文件服务器运行。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>host_usb=$(python3 -c &#39;import json,sys,urllib.parse as u; print(u.urlsplit(json.load(open(sys.argv[1]))[&quot;ram_rootfs&quot;][&quot;url&quot;]).hostname)&#39; &quot;files/$prefix-setup-boot.manifest.json&quot;)
+# 仅在 USB 网络没有获得指定主机地址时执行以下两行，先替换接口名
+# sudo ip link set dev USB_INTERFACE up
+# sudo ip addr replace &quot;$host_usb/24&quot; dev USB_INTERFACE
+
+unit=rescue-source/packaging/erhai-debug/tree/usr/lib/systemd/system/erhai-debug-ssh.service
+tablet_usb=$(sed -n &#39;s/.* -p \([0-9.]*\):22$/\1/p&#39; &quot;$unit&quot;)
+test -n &quot;$tablet_usb&quot;
+ip route get &quot;$tablet_usb&quot;</code></pre></div>
+<p>路由输出的 <code>dev</code> 必须是刚插入的平板 USB 网卡。等到 RAM 桌面出现，再建立 SSH。每次临时启动都会生成新的服务端主机密钥，让本次会话有自己的 known_hosts 文件。在物理隔离的 USB 线上核实首次提示后接纳，此后本次会话的主机密钥会被校验。钥匙、备份、网络地址和生成的文件均留在自己的工作盘上。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>known=$(mktemp &quot;$base/session-hosts.XXXXXX&quot;)
+ram() { ssh -T -o IdentitiesOnly=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
+  -o UserKnownHostsFile=&quot;$known&quot; -i &quot;$base/rescue-key&quot; &quot;root@$tablet_usb&quot; &quot;$@&quot;; }
+ram &#39;findmnt -no SOURCE,FSTYPE /; lsblk -o NAME,SIZE,TYPE,PARTLABEL,RO,MOUNTPOINTS&#39;</code></pre></div>
+<p>根挂载必须显示 <code>overlay</code>。内置 Android 分区必须没有挂载点，且没有设备映射占用。救援镜像默认会在约 28 分钟后重启，可能打断大容量复制，尤其是写回。请先在 <strong>已核实的 RAM 根</strong> 停止本次会话的超时定时器。读写结束后按下面的步骤主动返回 Bootloader。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>ram &#39;set -e
+test &quot;$(findmnt -no FSTYPE /)&quot; = overlay
+systemctl stop erhai-session-expiry.timer
+test &quot;$(systemctl show -p ActiveState --value erhai-session-expiry.timer)&quot; = inactive
+test &quot;$(systemctl show -p ActiveState --value erhai-session-expiry.service)&quot; = inactive&#39;</code></pre></div>
+<h3 id="backup-3-私下保留磁盘布局和完整-super">3. 私下保留磁盘布局和完整 super</h3>
+<p>以下只读出设备内容。主教程使用 <code>stock/super.img</code>，需保留完整、未稀疏化的原始文件。另保存 A 槽的八个物理分区。默认的 <code>parts</code> 适用于接受清空旧 Android 数据、已单独导出资料的人。若还要保留重置前加密状态，请在开始前用注释中的一行<strong>同时</strong>加入 <code>metadata</code>、<code>userdata</code>。它会读取整个用户分区，包括空闲块；512 GB 型号按真实分区长度预留空间，文件盘需支持单文件超过 4 GiB。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>parts=(super boot_a init_boot_a vendor_boot_a dtbo_a recovery_a vbmeta_a vbmeta_system_a vbmeta_vendor_a)
+# parts+=(metadata userdata)</code></pre></div>
+<p>在主机的同一个 Bash 中定义两个命令。第一个取得六个 UFS 逻辑盘的 GPT 布局供同机比对。第二个按分区标签寻找实际块设备，遇到重名、挂载点或正在使用的设备映射就停止。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>gpt_layout() {
+  ram &#39;set -e; for d in /dev/sd[a-f]; do test -b &quot;$d&quot;; /usr/sbin/sfdisk --dump &quot;$d&quot;; done&#39;
+}
+idle_block() {
+  ram &quot;bash -se -- &#39;$1&#39;&quot; &lt;&lt;&#39;CHECK&#39;
+label=$1
+[[ $(findmnt -no FSTYPE /) == overlay ]]
+mapfile -t nodes &lt; &lt;(lsblk -nrpo NAME,PARTLABEL | awk -v label=&quot;$label&quot; &#39;$2 == label { print $1 }&#39;)
+[[ ${#nodes[@]} == 1 ]]
+d=${nodes[0]}
+[[ -b $d &amp;&amp; -z $(lsblk -nr -o MOUNTPOINTS &quot;$d&quot; | tr -d &#39;[:space:]&#39;) ]]
+[[ -z $(ls -A &quot;/sys/class/block/${d##*/}/holders&quot;) ]]
+printf &#39;%s\n&#39; &quot;$d&quot;
+CHECK
+}</code></pre></div>
+<p>先打印总字节数并检查电脑可用空间，再开始备份。各分区在 RAM 内核中设为只读；每张镜像先写临时文件，长度和分区端独立计算的 SHA-256 全部相符后才改成正式名称。断线或空间不足时保留旧结果，回到第 2 节核实同一环境后在新的空备份目录重做所需备份。私有清单是恢复凭据，妥善保存。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>test -z &quot;$(ls -A stock)&quot;
+printf &#39;%s\n&#39; &quot;$serial&quot; &gt; stock/usb-target.txt
+gpt_layout &gt; stock/gpt-layout.txt
+for p in metadata userdata; do
+  d=$(idle_block &quot;$p&quot;)
+  bytes=$(ram &quot;/usr/sbin/blockdev --getsize64 &#39;$d&#39;&quot;)
+  printf &#39;%s %s\n&#39; &quot;$p&quot; &quot;$bytes&quot;
+done &gt; stock/android-sizes.txt
+total=0
+for p in &quot;${parts[@]}&quot;; do
+  d=$(idle_block &quot;$p&quot;)
+  bytes=$(ram &quot;/usr/sbin/blockdev --getsize64 &#39;$d&#39;&quot;)
+  total=$((total + bytes))
+done
+printf &#39;本次原始备份需要 %s 字节\n&#39; &quot;$total&quot;
+free=$(df -B1 --output=avail stock | tail -1)
+(( free &gt; total ))
+for p in &quot;${parts[@]}&quot;; do
+  d=$(idle_block &quot;$p&quot;)
+  ram &quot;/usr/sbin/blockdev --setro &#39;$d&#39; &amp;&amp; test \&quot;\$(/usr/sbin/blockdev --getro &#39;$d&#39;)\&quot; = 1&quot;
+  bytes=$(ram &quot;/usr/sbin/blockdev --getsize64 &#39;$d&#39;&quot;)
+  expected=$(ram &quot;sha256sum &#39;$d&#39;&quot;)
+  expected=${expected%% *}
+  ram &quot;cat &#39;$d&#39;&quot; &gt; &quot;stock/$p.img.partial&quot;
+  test &quot;$(stat -c %s &quot;stock/$p.img.partial&quot;)&quot; = &quot;$bytes&quot;
+  echo &quot;$expected  stock/$p.img.partial&quot; | sha256sum -c -
+  mv &quot;stock/$p.img.partial&quot; &quot;stock/$p.img&quot;
+  printf &#39;%s  %s.img\n&#39; &quot;$expected&quot; &quot;$p&quot; &gt;&gt; stock/SHA256SUMS
+done
+(cd stock &amp;&amp; sha256sum -c SHA256SUMS)</code></pre></div>
+<p>冷备阶段到此结束，可在 RAM 桌面的终端运行 <code>systemctl reboot --reboot-argument=bootloader</code>。也可在电脑运行 <code>ram 'systemctl reboot --reboot-argument=bootloader'</code>，连接会随重启断开。在电脑用 <code>fastboot -s "$serial" getvar current-slot</code> 确认同一台设备回到 Bootloader。此时尚未刷入 Googlebook，可直接 <code>fastboot -s "$serial" reboot</code> 回 ColorOS，或按主教程继续。若平板无响应，可按住电源＋音量上约 15 秒强制重启，关机状态进 Bootloader 按音量上＋音量下＋电源。<a href="https://crdroid.net/erhai/13/install">机型按键</a> · <a href="https://github.com/yzddmr6/onepluspad-2pro-mainline/blob/v0.12.2/docs/FLASHING.md">强制重启与救援入口</a></p>
+<h3 id="stock-restore">4. 已有写入，决定退回 C.35</h3>
+<p>这一节是<strong>覆盖还原</strong>。若要保留现有 Googlebook 数据，先另行导出。准备好<strong>同一台平板</strong>操作前的备份，确认当前平板的 Bootloader 设备标记、硬件和原厂底层固件一致。再次启动 RAM 时，同样需开启第 1 节的 HTTP 服务。对应的分区写回会覆盖现有 Googlebook。若底层固件、GPT、回滚保护版本已变，设备失去 Bootloader/RAM 入口，或自己只取得第三方的备份，请停止并联系官方维修。这套方法只覆盖主教程改动的系统分区；请勿向 GPT、persist 或别的设备写入。</p>
+<p>先完成第 2 节，重新定义 <code>ram</code>、<code>gpt_layout</code>、<code>idle_block</code>，确认 RAM 根、无挂载、超时定时器已停止。用同一时刻的整份 <code>super</code> 同时恢复 LP 分配与分区内容。A/B 槽某些逻辑分区可能使用同一片物理空间，切 B 无法替代这个恢复步骤。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>parts=(super boot_a init_boot_a vendor_boot_a dtbo_a recovery_a vbmeta_a vbmeta_system_a vbmeta_vendor_a)
+# 仅在备齐同次冷备的两张镜像、决定覆盖当前数据并尝试恢复旧加密数据时启用
+# parts+=(metadata userdata)
+test &quot;$(cat stock/usb-target.txt)&quot; = &quot;$serial&quot;
+gpt_layout &gt; &quot;$base/layout-before-restore.txt&quot;
+cmp stock/gpt-layout.txt &quot;$base/layout-before-restore.txt&quot;
+(cd stock &amp;&amp; sha256sum -c SHA256SUMS)
+for p in &quot;${parts[@]}&quot;; do
+  d=$(idle_block &quot;$p&quot;)
+  awk -v f=&quot;$p.img&quot; &#39;$2 == f {n++} END {exit n != 1}&#39; stock/SHA256SUMS
+  test &quot;$(stat -c %s &quot;stock/$p.img&quot;)&quot; = &quot;$(ram &quot;/usr/sbin/blockdev --getsize64 &#39;$d&#39;&quot;)&quot;
+done</code></pre></div>
+<p><strong>下一段开始写平板。</strong> 确认上一段所有检查成功，目标是同机 C.35，已接受覆盖所选分区。保持数据线和电源稳定。发生任何错误即停止，保持 RAM 环境，查明原因；有未完成的分区时不要启动 Android。</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy-code" type="button" aria-label="复制此代码块">复制</button></div><pre class="bash"><code>for p in &quot;${parts[@]}&quot;; do
+  d=$(idle_block &quot;$p&quot;)
+  ram &quot;/usr/sbin/blockdev --setrw &#39;$d&#39; &amp;&amp; dd of=&#39;$d&#39; bs=4M conv=fsync status=none&quot; &lt; &quot;stock/$p.img&quot;
+  got=$(ram &quot;/usr/sbin/blockdev --flushbufs &#39;$d&#39; &amp;&amp; sha256sum &#39;$d&#39;&quot;)
+  expected=$(awk -v f=&quot;$p.img&quot; &#39;$2 == f {print $1}&#39; stock/SHA256SUMS)
+  test &quot;${got%% *}&quot; = &quot;$expected&quot;
+done</code></pre></div>
+<p>全部读回一致后，临时环境内执行 <code>systemctl reboot --reboot-argument=bootloader</code>。确认 <code>fastboot -s "$serial" getvar current-slot</code> 仍为 A。按你实际恢复的内容选择下面一项。</p>
+<ul>
+<li><strong>同时恢复了原 metadata 和 userdata。</strong> 执行 <code>fastboot -s "$serial" reboot</code>，用旧锁屏凭据尝试解锁。即使分区读回一致，出厂重置可能已使原有硬件密钥失效。这条密文还原路径没有整机实测通过记录。无法解密时先保留备份。</li>
+<li><strong>首装在格式化之前就中断，旧数据从未被更改。</strong> 在完整恢复 C.35 系统后，可以先执行 <code>fastboot -s "$serial" reboot</code>，尝试用原凭据进入 ColorOS。系统要求格式化时，先返回恢复入口，确认个人备份。</li>
+<li><strong>数据已清空或已由 Googlebook 初始化，只恢复了旧系统；或决定舍弃无法解密的旧数据。</strong> 这会清除平板当前的所有 Android 数据。先确认电脑上的文件备份可用，再执行 <code>fastboot -s "$serial" reboot recovery</code> 进入刚恢复的 C.35 原厂 Recovery，按其界面选择格式化用户数据并确认，然后重启，完成 ColorOS 初始设置，用文件或应用自身的备份恢复资料。界面没有对应选项或进不去时停在恢复入口。</li>
+</ul>
+<a class="footlink" href="./guide/BACKUP.md">原始 Markdown ↗</a></div><div class="plain"><p class="lead">个人文件可以单独打开，整块系统<span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span>可以用来恢复启动。两者都要准备。</p><p><span class="hl" data-k="ram" tabindex="0" role="button" aria-label="临时救援，查看术语" title="内存救援环境 · 临时从内存运行的维护系统，可在不安装另一套操作系统的情况下完成冷备。需要先验证真实根文件系统和内置分区占用状态。">临时救援</span>像从 USB 启动的维修台，它在内存里运行。先确认根系统确实在内存里、内置分区没有被占用，才读出完整系统并核对长度和<span class="hl" data-k="hash" tabindex="0" role="button" aria-label="哈希，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">哈希</span>。需要退回时，另走附页的覆盖还原步骤，先比对同机标记与 <span class="hl" data-k="gpt" tabindex="0" role="button" aria-label="GPT，查看术语" title="物理分区表 · 描述磁盘上各个物理分区的边界与名称。本文保留原厂 GPT，在已有 super 容器内调整逻辑分配。">GPT</span>；不要从别的平板借备份。</p><button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div><div class="quick"><ul>
+<li><strong>先导出个人资料</strong>，再用 USB 临时启动救援，验证网络只走平板 USB 接口。</li>
+<li><strong><span class="hl" data-k="cold" tabindex="0" role="button" aria-label="冷备，查看术语" title="离线冷备 · 让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。">冷备</span></strong>完整 <span class="hl" data-k="super" tabindex="0" role="button" aria-label="super，查看术语" title="动态分区容器 · 承载多个 Android 逻辑分区及其映射表的大分区。回退要保存完整容器，单有一个布局文本不能恢复内容。">super</span> 和八个 <span class="hl" data-k="slot" tabindex="0" role="button" aria-label="A 槽，查看术语" title="A/B 启动槽 · 系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。">A 槽</span><span class="hl" data-k="physical" tabindex="0" role="button" aria-label="物理分区，查看术语" title="物理分区 · GPT 中有独立块设备的分区。在本文的启动链刷写阶段，命令明确选择名称以 _a 结尾的分区。">物理分区</span>，私存标记、<span class="hl" data-k="gpt" tabindex="0" role="button" aria-label="GPT，查看术语" title="物理分区表 · 描述磁盘上各个物理分区的边界与名称。本文保留原厂 GPT，在已有 super 容器内调整逻辑分配。">GPT</span>、<span class="hl" data-k="hash" tabindex="0" role="button" aria-label="哈希，查看术语" title="文件摘要 · 对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。">哈希</span>和真实容量。</li>
+<li><strong>回退</strong>前复核设备和布局；是否恢复旧数据取决于备份和加密状态。</li>
+</ul>
+<button class="detail-entry" type="button">查看本节完整步骤与命令 →</button></div></section>
+<footer class="bottom">工具与公开校验清单<div class="files"><a href="./guide/native3.SHA256SUMS?raw">15 项 SHA-256</a><a href="./guide/tools/prepare_product.py?raw">Product 重建工具</a><a href="./guide/tools/prepare_images.py?raw">镜像还原工具</a><a href="./guide/tools/check_layout.py?raw">布局预检工具</a></div><a href="#article">回到页首 ↑</a></footer>
+</main></div><aside id="tip" class="tip" role="tooltip" hidden><strong id="term-name"></strong><small id="term-en"></small><span id="term-note"></span></aside>
+<script>const GLOSSARY={"erhai": ["设备代号", "erhai", "移植项目和第三方 ROM 使用的平板代号。原厂系统和 fastbootd 可能显示另一名称，确认目标仍要结合公开机型、固件和槽位。"], "sku": ["国行型号", "OPD2413", "本教程覆盖的国行 OnePlus Pad 2 Pro 型号。相近名字的海外机型不在这次设备验证范围内。"], "c35": ["原厂固件基线", "ColorOS C.35", "本文固定使用国行 OPD2413 的 16.0.10.600(CN01)。底层固件会影响启动，把其他版本代入需要新的兼容证据。"], "native": ["Googlebook 目标发布", "native-test-3", "本次在平板上安装的实验版。用于重建的旧 Product 和硬件 ROM 只是电脑端输入。"], "crdroid": ["平板适配底座", "crDroid", "本文从 2026-10-25 的指定构建提取部分适配此平板的分区。使用其他日期的包会改变目标字节。"], "adb": ["Android 调试桥", "Android Debug Bridge", "让电脑向已启动且授权的 Android 查询属性或请求重启。格式化后往往需要在平板上重新开启、授权 USB 调试。"], "sdk": ["Android 平台工具", "SDK Platform-Tools", "Google 发布的主机工具包，包含 adb、fastboot 和格式化所用程序。请保留完整解压目录。"], "bl": ["引导加载程序", "Bootloader", "操作系统启动前的固件环境。本文在已解锁状态下从这里核对和写入八个物理启动分区。"], "fastbootd": ["用户空间刷机环境", "fastbootd", "由 Recovery 提供，能调整动态逻辑分区。原厂 fastbootd 与刷入新 Recovery 后的目标 fastbootd 分别承担不同步骤。"], "recovery": ["恢复环境", "Recovery", "可独立于正常 Android 启动的维护环境。刷入 A 槽的新 Recovery 后，再进入的 fastbootd 来自目标镜像。"], "slot": ["A/B 启动槽", "A/B slots", "系统启动时会选择一套带槽后缀的分区。本文只覆盖活动 A 槽，两个槽的逻辑区段可能共享物理空间。"], "gpt": ["物理分区表", "GUID Partition Table", "描述磁盘上各个物理分区的边界与名称。本文保留原厂 GPT，在已有 super 容器内调整逻辑分配。"], "super": ["动态分区容器", "super", "承载多个 Android 逻辑分区及其映射表的大分区。回退要保存完整容器，单有一个布局文本不能恢复内容。"], "lp": ["逻辑分区", "Logical Partition", "在 super 中用若干物理区段拼出的分区。尺寸、所属组和真实空闲空间都要同时满足。"], "physical": ["物理分区", "Physical partition", "GPT 中有独立块设备的分区。在本文的启动链刷写阶段，命令明确选择名称以 _a 结尾的分区。"], "cow": ["写时复制区", "Copy-on-write", "Android 的快照机制可使用这些区段保存变更。即使看似闲置也不能据此删除，本文按已占用处理。"], "snapshot": ["更新快照", "Virtual A/B snapshot", "OTA 期间可能用来保留新旧系统视图。只有现场查询明确得到 none，本文的写入流程才继续。"], "ota": ["空中系统更新包", "Over-the-air update", "本次 native3 发布包依赖特定旧版本的数据块。在电脑上按清单取材，不把它作为原厂系统的首刷 ZIP。"], "payload": ["更新载荷", "payload.bin", "Android 更新包里记录分区数据、操作和目标摘要的部分。不同操作可能提供新数据，也可能引用旧镜像的字节。"], "copy": ["复制旧块", "SOURCE_COPY", "差分指令让工具从指定旧镜像拷贝块到新镜像。旧镜像哈希不符时，这些复制块就没有可靠来源。"], "product": ["产品分区", "Product", "包含产品相关配置和组件。native3 构建时，旧 Product 仅供电脑还原差分，最后写入的是核验过的新镜像。"], "ram": ["内存救援环境", "RAM rescue", "临时从内存运行的维护系统，可在不安装另一套操作系统的情况下完成冷备。需要先验证真实根文件系统和内置分区占用状态。"], "cold": ["离线冷备", "Cold backup", "让目标 Android 分区没有挂载或写入活动，再从块设备完整读取。应同时在两端检查长度及哈希。"], "hash": ["文件摘要", "SHA-256", "对文件实际字节计算出的固定长度摘要。两次独立计算可检测复制或重建差异，发布许可另查来源条款。"], "avb": ["Android 启动验证", "Android Verified Boot", "启动链用配套的 vbmeta 数据描述验证行为。本文要求整套镜像匹配，native3 有特定的验证标志。"], "verity": ["块级完整性验证", "dm-verity", "Android 可用哈希树在读取分区时校验数据。native3 的顶层 AVB 设置关闭相关校验。"], "meta": ["Android 元数据分区", "metadata", "保存启动与加密所需的部分状态。格式化会破坏原 Android 数据恢复所需的条件。"], "userdata": ["Android 用户数据分区", "userdata", "保存应用、账户与个人文件。安装会按照该设备实际完整分区长度重建文件系统并清空内容。"], "f2fs": ["闪存文件系统", "Flash-Friendly File System", "Android 用户数据使用的文件系统。本文在目标 fastbootd 明确格式化两个分区，并在首启后核对 /data 的挂载类型。"], "erofs": ["只读文件系统", "Enhanced Read-Only File System", "构建 Product 时使用的只读镜像格式。工具版本、压缩参数和文件属性都会影响最终字节。"], "mica": ["Google donor 设备", "mica R2", "上游固定版本的 Google 恢复镜像，仅在电脑提取构建所需的旧 Product。它不是供这台平板整盘写入的 ROM。"], "sparse": ["稀疏镜像", "Android sparse image", "用短表示压缩零块或重复块，可表示远大于文件本身的分区。应区别镜像文件长度、展开后容量及设备实际分区容量。"]};(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const root = document.documentElement, body = document.body;
+  const sections = $$('.reader'), nav = $('#contents'), tip = $('#tip');
+  const modeButtons = $$('.modes button'), settings = $('#settings');
+  const toggle = $('#toggle'), more = $('#more'), veil = $('#veil');
+  const mobile = matchMedia('(max-width:860px)');
+  const hints = {full:'完整步骤、命令与来源',plain:'用白话理解每一步',quick:'浏览检查项与停止条件'};
+  const get = k => { try { return localStorage.getItem('gb-guide-'+k); } catch { return null; } };
+  const save = (k,v) => { try { localStorage.setItem('gb-guide-'+k,v); } catch {} };
+  let selectedTip = null, frameId = 0;
+  const hideTip = () => { if(selectedTip)selectedTip.removeAttribute('aria-describedby'); selectedTip=null;tip.hidden=true; };
+  const placeTip = el => {
+    const rect = el.getBoundingClientRect(), box = tip.getBoundingClientRect();
+    const x = Math.max(8,Math.min(rect.left,innerWidth-box.width-8));
+    let y = rect.bottom+7;
+    if(y+box.height>innerHeight-6)y = Math.max(6,rect.top-box.height-7);
+    tip.style.left=x+'px';tip.style.top=y+'px';
+  };
+  const showTip = el => { const entry=GLOSSARY[el.dataset.k];if(!entry)return; hideTip();selectedTip=el;
+    $('#term-name').textContent=entry[0];$('#term-en').textContent=entry[1];$('#term-note').textContent=entry[2];
+    tip.hidden=false;el.setAttribute('aria-describedby','tip');placeTip(el); };
+  const hideMenus = () => { settings.hidden=true;more.setAttribute('aria-expanded','false'); };
+  const drawer = yes => { body.classList.toggle('drawer',yes);toggle.setAttribute('aria-expanded',String(mobile.matches?yes:!body.classList.contains('toc-open-desk'))); };
+  const currentSection = () => {
+    const top = $('.top').offsetHeight+24; let current = null;
+    for(const s of sections){if(s.getBoundingClientRect().top<=top)current=s;else break;}
+    return current;
+  };
+  const track = () => { frameId=0;const s=currentSection()||sections[0];
+    $$('#contents a').forEach(a=>{const active=a.hash==='#'+s.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+  };
+  const setMode = (v,anchor) => {
+    if(!Object.hasOwn(hints,v))v='full';const current=anchor||currentSection(); hideTip();body.dataset.mode=v;
+    modeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===v)));
+    $('#mode-hint').textContent=hints[v];save('mode',v);
+    if(current)current.scrollIntoView({block:'start'});track();
+  };
+  let group='';
+  sections.forEach(s=>{
+    if(s.dataset.group!==group){group=s.dataset.group;const h=document.createElement('div');h.className='toc-group';h.textContent=group;nav.append(h);}
+    const a=document.createElement('a');a.href='#'+s.id;const title=s.querySelector('h2').textContent;
+    const n=title.match(/^(\d+)\.\s*/);if(n){const num=document.createElement('span');num.className='toc-num';num.textContent=n[1].padStart(2,'0');num.setAttribute('aria-hidden','true');a.append(num);}
+    a.append(s.dataset.short||title.replace(/^\d+\.\s*/,''));nav.append(a);
+  });
+  for(const prop of ['theme','size','mark']){
+    const sel=$('#'+prop);const value=get(prop);
+    if([...sel.options].some(opt=>opt.value===value))sel.value=value;
+    root.dataset[prop]=sel.value;
+    sel.addEventListener('change',()=>{root.dataset[prop]=sel.value;save(prop,sel.value);hideTip();});
+  }
+  $$('.hl').forEach(term=>term.removeAttribute('title'));
+  $$('.copy-code').forEach(btn=>btn.addEventListener('click',async()=>{ const value=btn.closest('.codebox').querySelector('pre code').textContent; if(await copy(value,btn.closest('.codebox'))){btn.textContent='已复制';setTimeout(()=>{btn.textContent='复制';},1800);} }));
+  function fallback(value,host){const old=host.querySelector('.fallback');if(old)old.remove();const ta=document.createElement('textarea');ta.className='fallback';ta.readOnly=true;ta.value=value;ta.setAttribute('aria-label','可选中并手动复制的内容');host.append(ta);ta.focus();ta.select();return ta;}
+  async function copy(value,host){try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(value);return true;}
+    catch{const ta=fallback(value,host);try{if(document.execCommand('copy')){ta.remove();return true;}}catch{}return false;}}
+  const githubSite=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  const repo=location.pathname.split('/').filter(Boolean)[0]||'';
+  if(githubSite && /^[a-z0-9_.-]+$/i.test(repo) && !repo.toLowerCase().endsWith('.html')){
+    const regional=$('#regional-ai');regional.href='https://cdn.jsdmirror.cn/gh/'+githubSite[1]+'/'+repo+'@v1.0.0/agent.md';regional.hidden=false;
+  }
+  $('#copy-ai').addEventListener('click',async()=>{
+    const online=['https:','http:'].includes(location.protocol);
+    const url=online?new URL('./agent.md',document.baseURI).href:'同目录的 agent.md（请附上该文件和 guide/ 目录）';
+    const text='请先阅读 '+url+'，再按这份教程协助我判断自己的国行 OPD2413 是否满足 Googlebook OS native-test-3 单系统安装条件。先核对型号、C.35、容量、原厂布局、已解锁的 A 槽，以及镜像来源、哈希、备份和恢复能力。缺失证据就停止；任何写盘或格式化前说明目标、后果并等我明确确认。';
+    const ok=await copy(text,$('#ai-area'));$('#copy-status').textContent=ok?'已复制给 AI 的提示':'请选中文字手动复制';
+  });
+  modeButtons.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  $$('.detail-entry').forEach(b=>b.addEventListener('click',()=>setMode('full',b.closest('section'))));
+  toggle.addEventListener('click',()=>{ hideMenus();hideTip();if(mobile.matches){drawer(!body.classList.contains('drawer'));if(body.classList.contains('drawer'))nav.querySelector('a.active')?.focus();}else{body.classList.toggle('toc-open-desk');drawer(false);} });
+  veil.addEventListener('click',()=>{drawer(false);toggle.focus();});
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');if(a){const target=document.getElementById(decodeURIComponent(a.hash.slice(1)));if(target){drawer(false);if(target.closest('.full')&&body.dataset.mode!=='full')setMode('full',target.closest('section'));}}
+    if(!settings.contains(e.target)&&!more.contains(e.target))hideMenus();
+    const el=e.target.closest('.hl');if(el){if(!matchMedia('(hover:hover)').matches&&selectedTip===el&&el.dataset.tap==='on'){hideTip();delete el.dataset.tap;}else{showTip(el);el.dataset.tap='on';}}
+    else if(!tip.contains(e.target))hideTip();
+  });
+  more.addEventListener('click',()=>{settings.hidden=!settings.hidden;more.setAttribute('aria-expanded',String(!settings.hidden));if(!settings.hidden)$('#theme').focus();});
+  document.addEventListener('mouseover',e=>{const el=e.target.closest('.hl');if(el&&matchMedia('(hover:hover)').matches)showTip(el);});
+  document.addEventListener('mouseout',e=>{const el=e.target.closest('.hl');if(el&&matchMedia('(hover:hover)').matches&&!tip.contains(e.relatedTarget))hideTip();});
+  document.addEventListener('focusin',e=>{const el=e.target.closest('.hl');if(el)showTip(el);else hideTip();});
+  document.addEventListener('focusout',e=>{if(e.target.closest('.hl'))hideTip();});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){if(selectedTip)hideTip();else if(!settings.hidden){hideMenus();more.focus();}else if(body.classList.contains('drawer')){drawer(false);toggle.focus();}return;}
+    if(e.key==='Tab' && mobile.matches && body.classList.contains('drawer')){const links=[...nav.querySelectorAll('a')];if(e.shiftKey&&document.activeElement===links[0]){e.preventDefault();links.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===links.at(-1)){e.preventDefault();links[0].focus();}}
+    const term=e.target.closest('.hl');if(term&&['Enter',' '].includes(e.key)){e.preventDefault();showTip(term);return;}
+    if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('textarea,input,select,[contenteditable]'))return;
+    const v={'1':'full','2':'plain','3':'quick'}[e.key];if(v){e.preventDefault();setMode(v);}
+  });
+  mobile.addEventListener('change',()=>drawer(false));window.addEventListener('resize',()=>{if(selectedTip)placeTip(selectedTip);});
+  window.addEventListener('scroll',()=>{if(!frameId)frameId=requestAnimationFrame(track);if(selectedTip)hideTip();},{passive:true});
+  drawer(false);setMode(get('mode')||'plain');
+  if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)requestAnimationFrame(()=>t.scrollIntoView());}
+})();
+</script></body></html>
